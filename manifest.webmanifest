@@ -1,0 +1,9 @@
+{
+  "name":"IRIS Employee Consultant",
+  "short_name":"IRIS Careers",
+  "start_url":"./",
+  "display":"standalone",
+  "background_color":"#f7faf8",
+  "theme_color":"#103d35",
+  "description":"Hospitality careers and recruitment"
+}
