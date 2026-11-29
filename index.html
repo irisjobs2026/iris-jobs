@@ -77,6 +77,9 @@ footer{background:var(--green);color:white;padding:25px 18px;text-align:center}
     <option>Other</option>
   </select>
 </label>
+<label>Company Logo / कंपनी का लोगो
+  <input type="file" id="companyLogo" accept="image/png,image/jpeg,image/webp">
+</label>
       <button type="submit" class="btn">Register Company</button>
       <p id="companyResult"></p>
 
@@ -335,6 +338,33 @@ document.getElementById('companyForm').addEventListener('submit', async function
 
   const data = Object.fromEntries(new FormData(form).entries());
   data.type = "company";
+
+  const logoFile = document.getElementById('companyLogo').files[0];
+
+  if (logoFile) {
+    if (!['image/png', 'image/jpeg', 'image/webp'].includes(logoFile.type)) {
+      result.textContent = "Please select PNG, JPG or WebP logo.";
+      return;
+    }
+
+    if (logoFile.size > 2 * 1024 * 1024) {
+      result.textContent = "Logo size must be under 2 MB.";
+      return;
+    }
+
+    const reader = new FileReader();
+
+    data.logoBase64 = await new Promise(function(resolve, reject) {
+      reader.onload = function() {
+        resolve(reader.result.split(',')[1]);
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(logoFile);
+    });
+
+    data.logoFileName = logoFile.name;
+    data.logoMimeType = logoFile.type;
+  }
 
   button.disabled = true;
   button.textContent = "Submitting Please Wait...";
