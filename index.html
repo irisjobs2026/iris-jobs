@@ -312,6 +312,41 @@ if (experienceType.value === 'Experienced') {
    button.textContent = 'Submit Application / आवेदन भेजें';
  }
 });
+  // Company Registration Form
+document.getElementById('companyForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const form = e.currentTarget;
+  const button = form.querySelector('button[type="submit"]');
+  const result = document.getElementById('companyResult');
+
+  const data = Object.fromEntries(new FormData(form).entries());
+  data.type = "company";
+
+  button.disabled = true;
+  button.textContent = "Submitting Please Wait...";
+  result.textContent = "Please wait...";
+
+  try {
+    await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {
+        'Content-Type': 'text/plain;charset=utf-8'
+      },
+      body: JSON.stringify(data)
+    });
+
+    result.textContent = "Registration submitted. Please verify in IRIS Companies database.";
+    form.reset();
+
+  } catch (error) {
+    result.textContent = "Submission failed. Please try again.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "Register Company";
+  }
+});
 if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js');
  // IRIS JOBS update test
 </script>
