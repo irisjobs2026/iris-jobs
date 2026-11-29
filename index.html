@@ -74,11 +74,17 @@ footer{background:var(--green);color:white;padding:25px 18px;text-align:center}
     <option>IT & Software</option>
     <option>Education</option>
     <option>Manufacturing</option>
+    <option>Beauty Parlour & Salon</option>
     <option>Other</option>
   </select>
 </label>
 <label>Company Logo / कंपनी का लोगो
   <input type="file" id="companyLogo" accept="image/png,image/jpeg,image/webp">
+</label>
+<label>Employees Required / आवश्यक कर्मचारी
+  <div id="employeePositions">
+    Please select an Industry first.
+  </div>
 </label>
       <button type="submit" class="btn">Register Company</button>
       <p id="companyResult"></p>
@@ -328,6 +334,172 @@ if (experienceType.value === 'Experienced') {
    button.textContent = 'Submit Application / आवेदन भेजें';
  }
 });
+  const industrySelect = document.querySelector('#companyForm select[name="industry"]');
+const employeePositions = document.getElementById('employeePositions');
+
+const commonHospitality = {
+  "Production / Kitchen Department": [
+    "Helper",
+    "Utility Boy",
+    "Commis I",
+    "Commis II",
+    "Commis III",
+    "Indian CDP",
+    "Tandoor CDP",
+    "Continental / Mexican CDP",
+    "Japanese / Chinese CDP",
+    "Italian / Pizza CDP"
+  ],
+  "Service / Operations Department": [
+    "Restaurant Manager",
+    "Operations Manager",
+    "Senior Captain",
+    "Captain",
+    "Senior Steward",
+    "Steward",
+    "Bellboy",
+    "Housekeeping"
+  ]
+};
+
+const industryJobs = {
+  "Hotel & Hospitality": commonHospitality,
+  "Restaurant & Café": commonHospitality,
+  "Catering Services": commonHospitality,
+  "Food & Beverage (F&B)": commonHospitality,
+
+  "Resort & Spa": {
+    "Management & Guest Services": [
+      "Resort Manager", "Front Office Manager", "Receptionist",
+      "Guest Relations Executive", "Spa Manager", "Spa Therapist",
+      "Housekeeping Supervisor", "Room Attendant", "Gardener",
+      "Maintenance Technician", "Kitchen Helper", "Steward"
+    ]
+  },
+
+  "Travel & Tourism": {
+    "Travel Services": [
+      "Travel Manager", "Travel Consultant", "Tour Executive",
+      "Tour Guide", "Ticketing Executive", "Reservation Executive",
+      "Visa Assistant", "Driver", "Office Assistant"
+    ]
+  },
+
+  "Healthcare & Hospital": {
+    "Medical & Patient Care": [
+      "Doctor", "Staff Nurse", "Nursing Assistant", "Ward Boy",
+      "Ward Nurse", "Patient Care Assistant", "Lab Technician",
+      "Pharmacist", "Ambulance Driver"
+    ],
+    "Hospital Administration & Support": [
+      "Hospital Administrator", "Receptionist", "Billing Executive",
+      "Housekeeping Staff", "Security Guard"
+    ]
+  },
+
+  "Retail & Shopping": {
+    "Store & Sales": [
+      "Store Manager", "Assistant Store Manager", "Sales Executive",
+      "Sales Associate", "Cashier", "Store Helper", "Stock Keeper",
+      "Inventory Assistant", "Warehouse Helper", "Delivery Staff",
+      "Housekeeping Staff", "Security Guard"
+    ]
+  },
+
+  "IT & Software": {
+    "Technology & Support": [
+      "Software Developer", "Web Developer", "App Developer",
+      "UI/UX Designer", "Graphic Designer", "IT Support Executive",
+      "Computer Operator", "Data Entry Operator", "QA Tester",
+      "Network Technician", "Office Assistant"
+    ]
+  },
+
+  "Education": {
+    "Teaching & Administration": [
+      "Principal", "Teacher", "Assistant Teacher", "Lecturer",
+      "Lab Assistant", "Computer Instructor", "Librarian",
+      "Receptionist", "Admission Counsellor", "Office Assistant",
+      "Peon", "Housekeeping Staff", "Security Guard"
+    ]
+  },
+
+  "Manufacturing": {
+    "Production & Factory": [
+      "Production Manager", "Production Supervisor", "Machine Operator",
+      "Production Worker", "Quality Inspector", "Quality Control Assistant",
+      "Packing Staff", "Store Keeper", "Warehouse Helper",
+      "Maintenance Technician", "Electrician", "Fitter", "Helper"
+    ]
+  },
+
+  "Beauty Parlour & Salon": {
+    "Beauty & Salon Services": [
+      "Salon Manager", "Beauty Parlour Manager", "Beautician",
+      "Hair Stylist", "Hairdresser", "Hair Colourist", "Makeup Artist",
+      "Bridal Makeup Artist", "Nail Technician", "Nail Artist",
+      "Facial Therapist", "Skin Care Therapist", "Hair Spa Therapist",
+      "Massage Therapist", "Mehndi Artist", "Receptionist",
+      "Assistant Beautician", "Salon Helper", "Housekeeping Staff"
+    ]
+  },
+
+  "Other": {
+    "General Staff": [
+      "Manager", "Supervisor", "Team Leader", "Office Assistant",
+      "Data Entry Operator", "Receptionist", "Sales Executive",
+      "Helper", "Driver", "Security Guard", "Housekeeping Staff",
+      "Other Position (Custom Entry)"
+    ]
+  }
+};
+
+function showEmployeePositions() {
+  const selectedIndustry = industrySelect.value;
+  const departments = industryJobs[selectedIndustry];
+
+  employeePositions.innerHTML = "";
+
+  if (!departments) {
+    employeePositions.textContent = "Please select an Industry first.";
+    return;
+  }
+
+  Object.entries(departments).forEach(function([department, positions]) {
+    const heading = document.createElement("h4");
+    heading.textContent = department;
+    employeePositions.appendChild(heading);
+
+    positions.forEach(function(position) {
+      const label = document.createElement("label");
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.name = "employeePositions";
+      checkbox.value = position;
+
+      const number = document.createElement("input");
+      number.type = "number";
+      number.name = "employeeCount_" + position;
+      number.min = "1";
+      number.placeholder = "Required count";
+      number.style.width = "120px";
+      number.style.marginLeft = "8px";
+      number.disabled = true;
+
+      checkbox.addEventListener("change", function() {
+        number.disabled = !checkbox.checked;
+        if (!checkbox.checked) number.value = "";
+      });
+
+      label.appendChild(checkbox);
+      label.appendChild(document.createTextNode(" " + position + " "));
+      label.appendChild(number);
+      employeePositions.appendChild(label);
+    });
+  });
+}
+industrySelect.addEventListener("change", showEmployeePositions);
+
   // Company Registration Form
 document.getElementById('companyForm').addEventListener('submit', async function(e) {
   e.preventDefault();
@@ -337,6 +509,18 @@ document.getElementById('companyForm').addEventListener('submit', async function
   const result = document.getElementById('companyResult');
 
   const data = Object.fromEntries(new FormData(form).entries());
+  data.employeeRequirements = Array.from(
+    form.querySelectorAll('input[name="employeePositions"]:checked')
+  ).map(function(checkbox) {
+    const countInput = form.querySelector(
+      '[name="employeeCount_' + checkbox.value + '"]'
+    );
+
+    return {
+      position: checkbox.value,
+      requiredCount: Number(countInput.value || 0)
+    };
+  });
   data.type = "company";
 
   const logoFile = document.getElementById('companyLogo').files[0];
