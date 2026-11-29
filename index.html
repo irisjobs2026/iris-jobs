@@ -40,12 +40,34 @@ footer{background:var(--green);color:white;padding:25px 18px;text-align:center}
 <label>City / शहर<input name="city" value="Ahmedabad"></label>
 <label>Department / विभाग *<select name="department" required id="departmentSelect"></select></label>
 <label>Position applied for / पद *<input name="position" required maxlength="100"></label>
-<label>Experience / अनुभव<select name="experience"><option>Fresher</option><option>Less than 1 year</option><option>1–3 years</option><option>3–5 years</option><option>5+ years</option></select></label>
+<label>Experience Type / अनुभव
+<select name="experienceType" id="experienceType">
+<option value="Fresher">Fresher</option>
+<option value="Experienced">Experienced</option>
+</select>
+</label>
+
+<div class="full" id="workExperienceSection" hidden>
+<h3>Work Experience / कार्य अनुभव</h3>
+<p>आप अधिकतम 10 कंपनियों का अनुभव जोड़ सकते हैं।</p>
+
+<div id="experienceEntries"></div>
+
+<button type="button" class="btn" id="addExperience">
++ Add Company
+</button>
+
+<p id="totalExperience"></p>
+</div>
 <label>Preferred work location / पसंदीदा स्थान<input name="preferredLocation"></label>
-<label class="full">Profile Photo (JPG/PNG)
+<label class="full">Profile Photo from Gallery
 <input type="file" id="photoInput" accept="image/*">
 </label>
 
+<label class="full">Take Photo with Camera
+<input type="file" id="cameraInput"
+accept="image/*" capture="environment">
+</label>
 <label class="full">Resume (PDF)
 <input type="file" id="resumeInput" accept="application/pdf">
 </label>
@@ -59,7 +81,120 @@ footer{background:var(--green);color:white;padding:25px 18px;text-align:center}
 const departments=["Front Office","Housekeeping","Food & Beverage","Kitchen","Security","Engineering","Accounts","HR"];
 document.getElementById('departments').innerHTML=departments.map(d=>`<div class="card dept">✦ ${d}</div>`).join('');
 document.getElementById('departmentSelect').innerHTML='<option value="">Select department</option>'+departments.map(d=>`<option>${d}</option>`).join('');
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzfukZyb8v3guXdFVd-8zTEqmbm2uIBz578N_HrPFvxpfVFxbsFlNUvR5FacBTSFsPD/exec';
+const experienceType = document.getElementById('experienceType');
+const experienceSection = document.getElementById('workExperienceSection');
+const experienceEntries = document.getElementById('experienceEntries');
+const addExperience = document.getElementById('addExperience');
+
+function updateExperienceSection() {
+  const isExperienced = experienceType.value === 'Experienced';
+
+  experienceSection.hidden = !isExperienced;
+
+  experienceSection.querySelectorAll('input').forEach(function(input) {
+    input.disabled = !isExperienced;
+  });
+
+  addExperience.disabled = !isExperienced;
+}
+experienceType.addEventListener('change', updateExperienceSection);
+
+addExperience.addEventListener('click', function() {
+  if (experienceEntries.children.length >= 10) {
+    alert('Maximum 10 companies allowed.');
+    return;
+  }
+
+  const entry = document.createElement('div');
+  entry.className = 'card';
+  entry.style.marginBottom = '12px';
+
+  entry.innerHTML = `
+    <h4>Company Experience</h4>
+    <label>Company Name
+      <input type="text" class="exp-company" required>
+    </label>
+    <label>Job Position
+      <input type="text" class="exp-position" required>
+    </label>
+    <label>Joining Date
+      <input type="date" class="exp-start" required>
+    </label>
+    <label>Leaving Date
+<p class="exp-duration">Experience Duration: —</p>
+      <input type="date" class="exp-end">
+    </label>
+    <label>
+      <input type="checkbox" class="exp-current" style="display:inline;width:auto">
+      Currently working here
+    </label>
+    <button type="button" class="btn remove-exp">Remove Company</button>
+  `;
+
+  const current = entry.querySelector('.exp-current');
+const startDate = entry.querySelector('.exp-start');
+const durationText = entry.querySelector('.exp-duration');
+
+function calculateDuration() {
+  if (!startDate.value) {
+    durationText.textContent = 'Experience Duration: —';
+    return;
+  }
+
+  const start = new Date(startDate.value + 'T00:00:00');
+  const end = current.checked
+    ? new Date()
+    : new Date(endDate.value + 'T00:00:00');
+
+  if (!current.checked && !endDate.value) {
+    durationText.textContent = 'Experience Duration: —';
+    return;
+  }
+
+  if (end < start) {
+    durationText.textContent = 'Please check the dates.';
+    return;
+  }
+
+  let years = end.getFullYear() - start.getFullYear();
+  let months = end.getMonth() - start.getMonth();
+  let days = end.getDate() - start.getDate();
+
+  if (days < 0) {
+    months--;
+    const previousMonth = new Date(end.getFullYear(), end.getMonth(), 0);
+    days += previousMonth.getDate();
+  }
+
+  if (months < 0) {
+    years--;
+    months += 12;
+  }
+
+  durationText.textContent =
+    `Experience Duration: ${years} Years, ${months} Months, ${days} Days`;
+}
+
+startDate.addEventListener('change', calculateDuration);
+endDate.addEventListener('change', calculateDuration);
+current.addEventListener('change', calculateDuration);
+ const endDate = entry.querySelector('.exp-end');
+
+  current.addEventListener('change', function() {
+    endDate.disabled = current.checked;
+    endDate.required = !current.checked;
+    if (current.checked) endDate.value = '';
+  });
+
+  entry.querySelector('.remove-exp').addEventListener('click', function() {
+    entry.remove();
+  });
+
+  experienceEntries.appendChild(entry);
+});
+
+updateExperienceSection();
+ const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzfukZyb8v3guXdFVd-8zTEqmbm2uIBz578N_HrPFvxpfVFxbsFlNUvR5FacBTSFsPD/exec';
 
 document.getElementById('application').addEventListener('submit', async e => {
  e.preventDefault();
@@ -68,8 +203,10 @@ document.getElementById('application').addEventListener('submit', async e => {
  const button = form.querySelector('button[type="submit"]');
  const formData = new FormData(form);
  const data = Object.fromEntries(formData.entries());
-const photoFile = document.getElementById('photoInput').files[0];
-const resumeFile = document.getElementById('resumeInput').files[0];
+const galleryPhoto = document.getElementById('photoInput').files[0];
+const cameraPhoto = document.getElementById('cameraInput').files[0];
+const photoFile = cameraPhoto || galleryPhoto;
+ const resumeFile = document.getElementById('resumeInput').files[0];
 
 const fileToBase64 = function(file) {
   return new Promise(function(resolve, reject) {
@@ -92,6 +229,20 @@ if (resumeFile) {
   data.resumeBase64 = await fileToBase64(resumeFile);
   data.resumeFileName = resumeFile.name;
   data.resumeMimeType = resumeFile.type;
+}
+ data.workExperience = [];
+
+if (experienceType.value === 'Experienced') {
+  data.workExperience = Array.from(experienceEntries.children).map(function(entry) {
+    return {
+      companyName: entry.querySelector('.exp-company').value,
+      position: entry.querySelector('.exp-position').value,
+      joiningDate: entry.querySelector('.exp-start').value,
+      leavingDate: entry.querySelector('.exp-end').value,
+      currentlyWorking: entry.querySelector('.exp-current').checked,
+      duration: entry.querySelector('.exp-duration').textContent
+    };
+  });
 }
  delete data.consent;
  button.disabled = true;
