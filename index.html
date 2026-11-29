@@ -60,10 +60,23 @@ footer{background:var(--green);color:white;padding:25px 18px;text-align:center}
         <textarea name="address" required></textarea>
       </label>
 
-      <label>Industry
-        <input type="text" name="industry" value="Hotel & Hospitality">
-      </label>
-
+<label>Industry / उद्योग
+  <select name="industry" required>
+    <option value="">Select Industry</option>
+    <option>Hotel & Hospitality</option>
+    <option>Restaurant & Café</option>
+    <option>Resort & Spa</option>
+    <option>Travel & Tourism</option>
+    <option>Catering Services</option>
+    <option>Food & Beverage (F&B)</option>
+    <option>Healthcare & Hospital</option>
+    <option>Retail & Shopping</option>
+    <option>IT & Software</option>
+    <option>Education</option>
+    <option>Manufacturing</option>
+    <option>Other</option>
+  </select>
+</label>
       <button type="submit" class="btn">Register Company</button>
       <p id="companyResult"></p>
 
