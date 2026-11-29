@@ -199,7 +199,9 @@ addExperience.addEventListener('click', function() {
   experienceEntries.appendChild(entry);
 });
 updateExperienceSection();
-https://script.google.com/macros/s/AKfycbyziItptpI0k21XkWJAnCJjpWwnCW9P762jkzG50Pz-TqIVuwKGLcmzL0N7KaOf0xKV/exec
+
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyziItptpI0k21XkWJAnCJjpWwnCW9P762jkzG50Pz-TqIVuwKGLcmzL0N7KaOf0xKV/exec';
+
 document.getElementById('application').addEventListener('submit', async e => {
  e.preventDefault();
  const form = e.currentTarget;
