@@ -111,79 +111,85 @@ addExperience.addEventListener('click', function() {
 
   entry.innerHTML = `
     <h4>Company Experience</h4>
+
     <label>Company Name
       <input type="text" class="exp-company" required>
     </label>
+
     <label>Job Position
       <input type="text" class="exp-position" required>
     </label>
+
     <label>Joining Date
       <input type="date" class="exp-start" required>
     </label>
+
     <label>Leaving Date
-<p class="exp-duration">Experience Duration: —</p>
       <input type="date" class="exp-end">
     </label>
+
+    <p class="exp-duration">Experience Duration: —</p>
+
     <label>
-      <input type="checkbox" class="exp-current" style="display:inline;width:auto">
+      <input type="checkbox" class="exp-current"
+      style="display:inline;width:auto">
       Currently working here
     </label>
-    <button type="button" class="btn remove-exp">Remove Company</button>
+
+    <button type="button" class="btn remove-exp">
+      Remove Company
+    </button>
   `;
 
   const current = entry.querySelector('.exp-current');
-const startDate = entry.querySelector('.exp-start');
-const durationText = entry.querySelector('.exp-duration');
+  const startDate = entry.querySelector('.exp-start');
+  const endDate = entry.querySelector('.exp-end');
+  const durationText = entry.querySelector('.exp-duration');
 
-function calculateDuration() {
-  if (!startDate.value) {
-    durationText.textContent = 'Experience Duration: —';
-    return;
+  function calculateDuration() {
+    if (!startDate.value) return;
+
+    if (!current.checked && !endDate.value) {
+      durationText.textContent = 'Experience Duration: —';
+      return;
+    }
+
+    const start = new Date(startDate.value + 'T00:00:00');
+    const end = current.checked
+      ? new Date()
+      : new Date(endDate.value + 'T00:00:00');
+
+    if (end < start) {
+      durationText.textContent = 'Please check the dates.';
+      return;
+    }
+
+    let years = end.getFullYear() - start.getFullYear();
+    let months = end.getMonth() - start.getMonth();
+    let days = end.getDate() - start.getDate();
+
+    if (days < 0) {
+      months--;
+      days += new Date(end.getFullYear(), end.getMonth(), 0).getDate();
+    }
+
+    if (months < 0) {
+      years--;
+      months += 12;
+    }
+
+    durationText.textContent =
+      `Experience Duration: ${years} Years, ${months} Months, ${days} Days`;
   }
 
-  const start = new Date(startDate.value + 'T00:00:00');
-  const end = current.checked
-    ? new Date()
-    : new Date(endDate.value + 'T00:00:00');
-
-  if (!current.checked && !endDate.value) {
-    durationText.textContent = 'Experience Duration: —';
-    return;
-  }
-
-  if (end < start) {
-    durationText.textContent = 'Please check the dates.';
-    return;
-  }
-
-  let years = end.getFullYear() - start.getFullYear();
-  let months = end.getMonth() - start.getMonth();
-  let days = end.getDate() - start.getDate();
-
-  if (days < 0) {
-    months--;
-    const previousMonth = new Date(end.getFullYear(), end.getMonth(), 0);
-    days += previousMonth.getDate();
-  }
-
-  if (months < 0) {
-    years--;
-    months += 12;
-  }
-
-  durationText.textContent =
-    `Experience Duration: ${years} Years, ${months} Months, ${days} Days`;
-}
-
-startDate.addEventListener('change', calculateDuration);
-endDate.addEventListener('change', calculateDuration);
-current.addEventListener('change', calculateDuration);
- const endDate = entry.querySelector('.exp-end');
+  startDate.addEventListener('change', calculateDuration);
+  endDate.addEventListener('change', calculateDuration);
 
   current.addEventListener('change', function() {
     endDate.disabled = current.checked;
     endDate.required = !current.checked;
     if (current.checked) endDate.value = '';
+    calculateDuration();
   });
 
   entry.querySelector('.remove-exp').addEventListener('click', function() {
@@ -192,7 +198,6 @@ current.addEventListener('change', calculateDuration);
 
   experienceEntries.appendChild(entry);
 });
-
 updateExperienceSection();
  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzfukZyb8v3guXdFVd-8zTEqmbm2uIBz578N_HrPFvxpfVFxbsFlNUvR5FacBTSFsPD/exec';
 
