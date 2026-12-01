@@ -62,21 +62,13 @@ footer{background:var(--green);color:white;padding:25px 18px;text-align:center}
 
 <label>Industry / उद्योग
   <select name="industry" required>
-    <option value="">Select Industry</option>
-    <option>Hotel & Hospitality</option>
-    <option>Restaurant & Café</option>
-    <option>Resort & Spa</option>
-    <option>Travel & Tourism</option>
-    <option>Catering Services</option>
-    <option>Food & Beverage (F&B)</option>
-    <option>Healthcare & Hospital</option>
-    <option>Retail & Shopping</option>
-    <option>IT & Software</option>
-    <option>Education</option>
-    <option>Manufacturing</option>
-    <option>Beauty Parlour & Salon</option>
-    <option>Other</option>
-  </select>
+  <option value="">Select HORECA Industry</option>
+  <option>Hotel & Hospitality</option>
+  <option>Restaurant & Café</option>
+  <option>Resort & Spa</option>
+  <option>Catering Services</option>
+  <option>Food & Beverage (F&B)</option>
+</select>
 </label>
 <label>Company Logo / कंपनी का लोगो
   <input type="file" id="companyLogo" accept="image/png,image/jpeg,image/webp">
@@ -338,122 +330,87 @@ if (experienceType.value === 'Experienced') {
 const employeePositions = document.getElementById('employeePositions');
 
 const commonHospitality = {
-  "Production / Kitchen Department": [
-    "Helper",
-    "Utility Boy",
+  "Management Department": [
+    "General Manager",
+    "Hotel Manager",
+    "Restaurant Manager",
+    "Operations Manager",
+    "Assistant Manager",
+    "Supervisor"
+  ],
+
+  "Front Office Department": [
+    "Front Office Manager",
+    "Receptionist",
+    "Guest Relations Executive",
+    "Reservation Executive",
+    "Bellboy"
+  ],
+
+  "Food Production / Kitchen Department": [
+    "Executive Chef",
+    "Sous Chef",
+    "Head Chef",
+    "Indian CDP",
+    "Tandoor CDP",
+    "Continental CDP",
+    "Chinese CDP",
     "Commis I",
     "Commis II",
     "Commis III",
-    "Indian CDP",
-    "Tandoor CDP",
-    "Continental / Mexican CDP",
-    "Japanese / Chinese CDP",
-    "Italian / Pizza CDP"
+    "Kitchen Helper",
+    "Utility Boy"
   ],
-  "Service / Operations Department": [
+
+  "Food & Beverage Service Department": [
+    "F&B Manager",
     "Restaurant Manager",
-    "Operations Manager",
     "Senior Captain",
     "Captain",
-    "Senior Steward",
     "Steward",
-    "Bellboy",
-    "Housekeeping"
+    "Senior Steward",
+    "Barista",
+    "Bartender",
+    "Host / Hostess"
+  ],
+
+  "Housekeeping Department": [
+    "Housekeeping Manager",
+    "Housekeeping Supervisor",
+    "Room Attendant",
+    "Public Area Attendant",
+    "Housekeeping Staff"
+  ],
+
+  "Store & Purchase Department": [
+    "Purchase Manager",
+    "Store Manager",
+    "Store Keeper",
+    "Inventory Assistant"
+  ],
+
+  "Engineering & Maintenance Department": [
+    "Maintenance Manager",
+    "Electrician",
+    "Plumber",
+    "Maintenance Technician"
+  ],
+
+  "Accounts & Administration Department": [
+    "Accountant",
+    "Cashier",
+    "HR Manager",
+    "HR Executive",
+    "Admin Executive"
   ]
 };
-
 const industryJobs = {
   "Hotel & Hospitality": commonHospitality,
   "Restaurant & Café": commonHospitality,
   "Catering Services": commonHospitality,
   "Food & Beverage (F&B)": commonHospitality,
-
-  "Resort & Spa": {
-    "Management & Guest Services": [
-      "Resort Manager", "Front Office Manager", "Receptionist",
-      "Guest Relations Executive", "Spa Manager", "Spa Therapist",
-      "Housekeeping Supervisor", "Room Attendant", "Gardener",
-      "Maintenance Technician", "Kitchen Helper", "Steward"
-    ]
-  },
-
-  "Travel & Tourism": {
-    "Travel Services": [
-      "Travel Manager", "Travel Consultant", "Tour Executive",
-      "Tour Guide", "Ticketing Executive", "Reservation Executive",
-      "Visa Assistant", "Driver", "Office Assistant"
-    ]
-  },
-
-  "Healthcare & Hospital": {
-    "Medical & Patient Care": [
-      "Doctor", "Staff Nurse", "Nursing Assistant", "Ward Boy",
-      "Ward Nurse", "Patient Care Assistant", "Lab Technician",
-      "Pharmacist", "Ambulance Driver"
-    ],
-    "Hospital Administration & Support": [
-      "Hospital Administrator", "Receptionist", "Billing Executive",
-      "Housekeeping Staff", "Security Guard"
-    ]
-  },
-
-  "Retail & Shopping": {
-    "Store & Sales": [
-      "Store Manager", "Assistant Store Manager", "Sales Executive",
-      "Sales Associate", "Cashier", "Store Helper", "Stock Keeper",
-      "Inventory Assistant", "Warehouse Helper", "Delivery Staff",
-      "Housekeeping Staff", "Security Guard"
-    ]
-  },
-
-  "IT & Software": {
-    "Technology & Support": [
-      "Software Developer", "Web Developer", "App Developer",
-      "UI/UX Designer", "Graphic Designer", "IT Support Executive",
-      "Computer Operator", "Data Entry Operator", "QA Tester",
-      "Network Technician", "Office Assistant"
-    ]
-  },
-
-  "Education": {
-    "Teaching & Administration": [
-      "Principal", "Teacher", "Assistant Teacher", "Lecturer",
-      "Lab Assistant", "Computer Instructor", "Librarian",
-      "Receptionist", "Admission Counsellor", "Office Assistant",
-      "Peon", "Housekeeping Staff", "Security Guard"
-    ]
-  },
-
-  "Manufacturing": {
-    "Production & Factory": [
-      "Production Manager", "Production Supervisor", "Machine Operator",
-      "Production Worker", "Quality Inspector", "Quality Control Assistant",
-      "Packing Staff", "Store Keeper", "Warehouse Helper",
-      "Maintenance Technician", "Electrician", "Fitter", "Helper"
-    ]
-  },
-
-  "Beauty Parlour & Salon": {
-    "Beauty & Salon Services": [
-      "Salon Manager", "Beauty Parlour Manager", "Beautician",
-      "Hair Stylist", "Hairdresser", "Hair Colourist", "Makeup Artist",
-      "Bridal Makeup Artist", "Nail Technician", "Nail Artist",
-      "Facial Therapist", "Skin Care Therapist", "Hair Spa Therapist",
-      "Massage Therapist", "Mehndi Artist", "Receptionist",
-      "Assistant Beautician", "Salon Helper", "Housekeeping Staff"
-    ]
-  },
-
-  "Other": {
-    "General Staff": [
-      "Manager", "Supervisor", "Team Leader", "Office Assistant",
-      "Data Entry Operator", "Receptionist", "Sales Executive",
-      "Helper", "Driver", "Security Guard", "Housekeeping Staff",
-      "Other Position (Custom Entry)"
-    ]
-  }
+  "Resort & Spa": commonHospitality
 };
-
 function showEmployeePositions() {
   const selectedIndustry = industrySelect.value;
   const departments = industryJobs[selectedIndustry];
