@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#103d35"><meta name="description" content="IRIS Employee Consultant careers and recruitment">
+<meta name="theme-color" content="#103d35"><meta name="description" content="IRIS HORECA HUB - Hospitality Recruitment, Careers and Consulting">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
-<title>IRIS Employee Consultant | Careers</title>
+<title>IRIS HORECA HUB | Hospitality Careers</title>
 <style>
 :root{--green:#103d35;--gold:#eab308;--pale:#edf5f1;--ink:#132a27}
 *{box-sizing:border-box}body{margin:0;font:16px system-ui,Arial;color:var(--ink);background:#f7faf8}
@@ -22,7 +22,7 @@ footer{background:var(--green);color:white;padding:25px 18px;text-align:center}
 </style>
 </head>
 <body>
-<header><a class="brand" href="#"><img src="icon.svg" alt="">IRIS EMPLOYEE CONSULTANT</a>
+<header><a class="brand" href="#"><img src="icon.svg" alt="">IRIS HORECA HUB</a>
 <nav><a href="#jobs">Jobs</a><a href="#apply">Apply / आवेदन</a><a href="#about">About</a></nav></header>
 <main>
 <div class="hero"><div class="wrap"><p>CAREERS • RECRUITMENT • HOSPITALITY</p><h1>Find your next opportunity.</h1><p>Hotel and hospitality opportunities in Ahmedabad and beyond. होटल और हॉस्पिटैलिटी में अपने करियर की नई शुरुआत करें।</p><a class="btn" href="#apply">Apply Now / आवेदन करें →</a></div></div>
@@ -62,13 +62,24 @@ footer{background:var(--green);color:white;padding:25px 18px;text-align:center}
 
 <label>Industry / उद्योग
   <select name="industry" required>
-  <option value="">Select HORECA Industry</option>
-  <option>Hotel & Hospitality</option>
-  <option>Restaurant & Café</option>
-  <option>Resort & Spa</option>
-  <option>Catering Services</option>
-  <option>Food & Beverage (F&B)</option>
-</select>
+    <option value="HORECA">HORECA</option>
+  </select>
+</label>
+
+<label>Property Type / व्यवसाय का प्रकार
+  <select name="propertyType" required>
+    <option value="">Select Property Type</option>
+    <option>Hotel</option>
+    <option>Restaurant</option>
+    <option>Café</option>
+    <option>Resort</option>
+    <option>Banquet & Convention Centre</option>
+    <option>Catering Company</option>
+    <option>Cloud Kitchen</option>
+    <option>Bar & Lounge</option>
+    <option>QSR (Quick Service Restaurant)</option>
+    <option>Other HORECA Business</option>
+  </select>
 </label>
 <label>Company Logo / कंपनी का लोगो
   <input type="file" id="companyLogo" accept="image/png,image/jpeg,image/webp">
@@ -126,11 +137,11 @@ accept="image/*" capture="environment">
 <input type="file" id="resumeInput" accept="application/pdf">
 </label>
  <label class="full">Brief profile / अपने बारे में<textarea name="profile" maxlength="1000"></textarea></label>
-<label class="full"><span><input type="checkbox" name="consent" required style="display:inline;width:auto"> I agree that IRIS Employee Consultant may use these details to contact me about relevant recruitment opportunities. / मैं भर्ती संबंधी संपर्क के लिए अपनी जानकारी के उपयोग की सहमति देता/देती हूँ।</span></label>
+<label class="full"><span><input type="checkbox" name="consent" required style="display:inline;width:auto"> I agree that IRIS HORECA HUB may use these details to contact me about relevant recruitment opportunities. / मैं भर्ती संबंधी संपर्क के लिए अपनी जानकारी के उपयोग की सहमति देता/देती हूँ।</span></label>
 <div class="full"><button class="btn" type="submit">Submit Application / आवेदन भेजें</button> <span id="result" class="muted" role="status"></span></div>
 </form></section>
 </main>
-<footer><strong>IRIS EMPLOYEE CONSULTANT</strong><br>Ahmedabad, Gujarat<br>+91-8401711003 · skhadcka@gmail.com<br><small>Recruitment enquiries only. Never pay money to apply for a job.</small></footer>
+<footer><strong>IRIS HORECA HUB</strong><br>Ahmedabad, Gujarat<br>+91-8401711003 · skhadcka@gmail.com<br><small>Recruitment enquiries only. Never pay money to apply for a job.</small></footer>
 <script>
 const departments=["Front Office","Housekeeping","Food & Beverage","Kitchen","Security","Engineering","Accounts","HR"];
 document.getElementById('departments').innerHTML=departments.map(d=>`<div class="card dept">✦ ${d}</div>`).join('');
@@ -405,11 +416,7 @@ const commonHospitality = {
   ]
 };
 const industryJobs = {
-  "Hotel & Hospitality": commonHospitality,
-  "Restaurant & Café": commonHospitality,
-  "Catering Services": commonHospitality,
-  "Food & Beverage (F&B)": commonHospitality,
-  "Resort & Spa": commonHospitality
+  "HORECA": commonHospitality
 };
 function showEmployeePositions() {
   const selectedIndustry = industrySelect.value;
