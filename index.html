@@ -274,6 +274,7 @@ document.getElementById('application').addEventListener('submit', async e => {
  const button = form.querySelector('button[type="submit"]');
  const formData = new FormData(form);
  const data = Object.fromEntries(formData.entries());
+  console.log("COMPANY DATA:", data);
 const galleryPhoto = document.getElementById('photoInput').files[0];
 const cameraPhoto = document.getElementById('cameraInput').files[0];
 const photoFile = cameraPhoto || galleryPhoto;
