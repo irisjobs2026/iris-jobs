@@ -639,6 +639,101 @@ document.getElementById('companyForm').addEventListener('submit', async function
     button.textContent = "Register Company";
   }
 });
+  <div class="full"><button class="btn" type="submit">Submit Application / आवेदन भेजें</button> <span id="result" class="muted" role="status"></span></div>
+</form></section>
+// PREVIOUS JOB DETAILS - SHOW / HIDE AND ADD MULTIPLE JOBS
+
+const resumeExperienceSelect = document.querySelector(
+  '#resumeBuilderForm [name="experience"]'
+);
+
+const resumeExperienceSection = document.getElementById("resumeExperienceSection");
+const resumeExperienceEntries = document.getElementById("resumeExperienceEntries");
+const addResumeExperienceButton = document.getElementById("addResumeExperience");
+
+function addPreviousJob() {
+  const jobEntry = document.createElement("div");
+  jobEntry.className = "previous-job-entry";
+
+  jobEntry.innerHTML = `
+    <hr>
+    <h4>Previous Job Details</h4>
+
+    <label>Previous Company Name
+      <input type="text" class="previous-company">
+    </label>
+
+    <label>Job Position / Post
+      <input type="text" class="previous-position">
+    </label>
+
+    <label>Joining Date
+      <input type="date" class="previous-joining-date">
+    </label>
+
+    <label>Leaving Date
+      <input type="date" class="previous-leaving-date">
+    </label>
+
+    <label>
+      <input type="checkbox" class="currently-working">
+      Currently Working
+    </label>
+
+    <label class="full">Job Responsibilities
+      <textarea class="previous-responsibilities" rows="2"
+        placeholder="Write your job responsibilities"></textarea>
+    </label>
+
+    <button type="button" class="remove-previous-job">
+      Remove This Job
+    </button>
+  `;
+
+  resumeExperienceEntries.appendChild(jobEntry);
+}
+
+function updateResumeExperienceSection() {
+  const experienced = resumeExperienceSelect.value === "Experienced";
+
+  resumeExperienceSection.hidden = !experienced;
+
+  if (experienced && resumeExperienceEntries.children.length === 0) {
+    addPreviousJob();
+  }
+}
+
+if (
+  resumeExperienceSelect &&
+  resumeExperienceSection &&
+  resumeExperienceEntries &&
+  addResumeExperienceButton
+) {
+  resumeExperienceSelect.addEventListener("change", updateResumeExperienceSection);
+
+  addResumeExperienceButton.addEventListener("click", addPreviousJob);
+
+  resumeExperienceEntries.addEventListener("click", function(e) {
+    if (e.target.classList.contains("remove-previous-job")) {
+      e.target.closest(".previous-job-entry").remove();
+    }
+  });
+
+  resumeExperienceEntries.addEventListener("change", function(e) {
+    if (e.target.classList.contains("currently-working")) {
+      const jobEntry = e.target.closest(".previous-job-entry");
+      const leavingDate = jobEntry.querySelector(".previous-leaving-date");
+
+      leavingDate.disabled = e.target.checked;
+
+      if (e.target.checked) {
+        leavingDate.value = "";
+      }
+    }
+  });
+
+  updateResumeExperienceSection();
+}
   // RESUME BUILDER FORM SUBMIT
 const resumeForm = document.getElementById("resumeBuilderForm");
 
