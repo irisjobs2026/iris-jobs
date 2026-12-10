@@ -639,6 +639,63 @@ document.getElementById('companyForm').addEventListener('submit', async function
     button.textContent = "Register Company";
   }
 });
+  // RESUME BUILDER FORM SUBMIT
+const resumeForm = document.getElementById("resumeBuilderForm");
+
+if (resumeForm) {
+  resumeForm.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const result = document.getElementById("resumeResult");
+    const button = resumeForm.querySelector('button[type="submit"]');
+    const data = Object.fromEntries(new FormData(resumeForm).entries());
+
+    data.type = "resume";
+    data.consent = resumeForm.querySelector('[name="consent"]').checked;
+
+    const photoFile = document.getElementById("resumePhoto").files[0];
+
+    if (!photoFile) {
+      result.textContent = "Please select a profile photo.";
+      return;
+    }
+
+    const reader = new FileReader();
+
+    button.disabled = true;
+    result.textContent = "Please wait...";
+
+    reader.onload = async function() {
+      data.photoBase64 = reader.result.split(",")[1];
+      data.photoFileName = photoFile.name;
+      data.photoMimeType = photoFile.type;
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify(data)
+        });
+
+        result.textContent = "Request sent. Please verify in the Resumes sheet.";
+      } catch (error) {
+        result.textContent = "Submission failed. Please try again.";
+      } finally {
+        button.disabled = false;
+      }
+    };
+
+    reader.onerror = function() {
+      result.textContent = "Photo reading failed. Please try again.";
+      button.disabled = false;
+    };
+
+    reader.readAsDataURL(photoFile);
+  });
+}
 if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js');
  // IRIS JOBS update test
 </script>
