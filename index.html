@@ -154,6 +154,91 @@ accept="image/*" capture="environment">
 <label class="full"><span><input type="checkbox" name="consent" required style="display:inline;width:auto"> I agree that IRIS HORECA HUB may use these details to contact me about relevant recruitment opportunities. / मैं भर्ती संबंधी संपर्क के लिए अपनी जानकारी के उपयोग की सहमति देता/देती हूँ।</span></label>
 <div class="full"><button class="btn" type="submit">Submit Application / आवेदन भेजें</button> <span id="result" class="muted" role="status"></span></div>
 </form></section>
+
+<!-- RESUME BUILDER SECTION -->
+<section id="resumeBuilder" class="wrap">
+  <h2 class="section-title">Resume Builder / अपना रिज्यूमे बनाएं</h2>
+
+  <div class="card">
+    <form id="resumeBuilderForm">
+
+      <label>Full Name / पूरा नाम
+        <input type="text" name="fullName" required>
+      </label>
+
+      <label>Mobile Number / मोबाइल
+        <input type="tel" name="mobile" required>
+      </label>
+
+      <label>Email ID / ईमेल
+        <input type="email" name="email">
+      </label>
+
+      <label>Department / विभाग
+        <input type="text" name="department">
+      </label>
+
+      <label>Position / पद
+        <input type="text" name="position">
+      </label>
+
+      <label>Experience / अनुभव
+        <select name="experience">
+          <option value="Fresher">Fresher</option>
+          <option value="Experienced">Experienced</option>
+        </select>
+      </label>
+
+      <label class="full">Profile Summary / अपने बारे में
+        <textarea name="profile"></textarea>
+      </label>
+
+      <label class="full">Education / शिक्षा
+        <textarea name="education"></textarea>
+      </label>
+
+      <label class="full">Work Experience / कार्य अनुभव
+        <textarea name="workExperience"></textarea>
+      </label>
+
+      <label class="full">Skills / कार्य कुशलता
+        <textarea name="skills"></textarea>
+      </label>
+
+      <label class="full">Languages / भाषाएं
+        <input type="text" name="languages">
+      </label>
+
+      <label class="full">Present Address / वर्तमान पता
+        <textarea name="presentAddress" required></textarea>
+      </label>
+
+      <label class="full">Profile Photo / फोटो
+        <input type="file" id="resumePhoto" accept="image/*" required>
+      </label>
+
+      <label>Resume Design / डिजाइन
+        <select name="resumeDesign">
+          <option value="Classic Blue">Classic Blue</option>
+          <option value="Modern">Modern</option>
+          <option value="Professional">Professional</option>
+        </select>
+      </label>
+
+      <label class="full">
+        <input type="checkbox" name="consent" required style="display:inline;width:auto">
+        I agree to save my resume details with IRIS HORECA HUB.
+      </label>
+
+      <div class="full">
+        <button type="submit" class="btn">Save Resume</button>
+        <p id="resumeResult"></p>
+      </div>
+
+    </form>
+  </div>
+</section>
+<!-- END RESUME BUILDER -->
 </main>
 <footer><strong>IRIS HORECA HUB</strong><br>Ahmedabad, Gujarat<br>+91-8401711003 · skhadcka@gmail.com<br><small>Recruitment enquiries only. Never pay money to apply for a job.</small></footer>
 <script>
