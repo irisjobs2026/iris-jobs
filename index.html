@@ -188,6 +188,16 @@ accept="image/*" capture="environment">
           <option value="Experienced">Experienced</option>
         </select>
       </label>
+      
+      <div id="resumeExperienceSection" class="full" hidden>
+        <h3>Previous Job Details / पिछला कार्य अनुभव</h3>
+
+        <div id="resumeExperienceEntries"></div>
+
+        <button type="button" class="btn" id="addResumeExperience">
+          + Add Previous Job
+        </button>
+      </div>
 
       <label class="full">Profile Summary / अपने बारे में
         <textarea name="profile"></textarea>
@@ -747,6 +757,22 @@ if (resumeForm) {
 
     data.type = "resume";
     data.consent = resumeForm.querySelector('[name="consent"]').checked;
+    data.previousJobs = Array.from(
+  document.querySelectorAll("#resumeExperienceEntries .previous-job-entry")
+).map(function(entry) {
+  return {
+    companyName: entry.querySelector(".previous-company").value,
+    position: entry.querySelector(".previous-position").value,
+    joiningDate: entry.querySelector(".previous-joining-date").value,
+    leavingDate: entry.querySelector(".previous-leaving-date").value,
+    currentlyWorking: entry.querySelector(".currently-working").checked,
+    responsibilities: entry.querySelector(".previous-responsibilities").value
+  };
+});
+
+if (data.experience === "Experienced") {
+  data.workExperience = JSON.stringify(data.previousJobs);
+}
 
     const photoFile = document.getElementById("resumePhoto").files[0];
 
