@@ -269,18 +269,15 @@ function updateExperienceSection() {
     input.disabled = !isExperienced;
   });
 
-  addExperience.disabled = !isExperienced;
+addExperience.disabled = !isExperienced;
 }
 if (experienceType && experienceSection && experienceEntries && addExperience) {
-  experienceType.addEventListener('change', updateExperienceSection);
+experienceType.addEventListener('change', updateExperienceSection);
 
-  addExperience.addEventListener('click', function() {
-
-addExperience.addEventListener('click', function() {
-  if (experienceEntries.children.length >= 10) {
-    alert('Maximum 10 companies allowed.');
-    return;
-  }
+addExperience.addEventListener('click', function() {  if (experienceEntries.children.length >= 10) {
+alert('Maximum 10 companies allowed.');
+return;
+}
 
   const entry = document.createElement('div');
   entry.className = 'card';
