@@ -252,7 +252,8 @@ accept="application/pdf,.pdf" required>
 </main>
 <footer><strong>IRIS HORECA HUB</strong><br>Ahmedabad, Gujarat<br>+91-8401711003 · irishorecahub@gmail.com<br><small>Recruitment enquiries only. Never pay money to apply for a job.</small></footer>
 <script>
-const departments=["Front Office","Housekeeping","Food & Beverage","Kitchen","Security","Engineering","Accounts","HR"];
+const departments=["Front Office","Housekeeping","F&B Service","F&B Production","Security","Engineering","Accounts","HR"];
+console.log("Department dropdown:", document.getElementById('departmentSelect'));
 document.getElementById('departments').innerHTML=departments.map(d=>`<div class="card dept">✦ ${d}</div>`).join('');
 document.getElementById('departmentSelect').innerHTML='<option value="">Select department</option>'+departments.map(d=>`<option>${d}</option>`).join('');
 const experienceType = document.getElementById('experienceType');
