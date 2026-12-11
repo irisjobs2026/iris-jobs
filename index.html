@@ -271,7 +271,10 @@ function updateExperienceSection() {
 
   addExperience.disabled = !isExperienced;
 }
-experienceType.addEventListener('change', updateExperienceSection);
+if (experienceType && experienceSection && experienceEntries && addExperience) {
+  experienceType.addEventListener('change', updateExperienceSection);
+
+  addExperience.addEventListener('click', function() {
 
 addExperience.addEventListener('click', function() {
   if (experienceEntries.children.length >= 10) {
@@ -372,8 +375,9 @@ addExperience.addEventListener('click', function() {
 
   experienceEntries.appendChild(entry);
 });
-updateExperienceSection();
 
+  updateExperienceSection();
+}
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxOUMOFf-nQMwH1vjKzvhHZWL-kz7SAkv0ehhDFBlHnOVykVpRP_kQDo4t6dlj6e7lu/exec';
 
 document.getElementById('application').addEventListener('submit', async e => {
@@ -572,12 +576,15 @@ function showEmployeePositions() {
     });
   });
 }
-industrySelect.addEventListener("change", showEmployeePositions);
-showEmployeePositions();
-
+if (industrySelect && employeePositions) {
+  industrySelect.addEventListener("change", showEmployeePositions);
+  showEmployeePositions();
+}
   // Company Registration Form
-document.getElementById('companyForm').addEventListener('submit', async function(e) {
-  e.preventDefault();
+const companyForm = document.getElementById('companyForm');
+
+if (companyForm) {
+  companyForm.addEventListener('submit', async function(e) {  e.preventDefault();
 
   const form = e.currentTarget;
   const button = form.querySelector('button[type="submit"]');
@@ -649,6 +656,7 @@ document.getElementById('companyForm').addEventListener('submit', async function
     button.textContent = "Register Company";
   }
 });
+}
   <div class="full"><button class="btn" type="submit">Submit Application / आवेदन भेजें</button> <span id="result" class="muted" role="status"></span></div>
 </form></section>
 // PREVIOUS JOB DETAILS - SHOW / HIDE AND ADD MULTIPLE JOBS
