@@ -631,6 +631,20 @@ if (
   updateResumeExperienceSection();
 }
   // RESUME BUILDER FORM SUBMIT
+// IRIS HORECA HUB - RESUME PDF DOWNLOAD
+const downloadResumePDF = document.getElementById("downloadResumePDF");
+
+if (downloadResumePDF) {
+  downloadResumePDF.addEventListener("click", function() {
+    const form = document.getElementById("resumeBuilderForm");
+
+    if (!form.reportValidity()) {
+      return;
+    }
+
+    window.print();
+  });
+}
 const resumeForm = document.getElementById("resumeBuilderForm");
 
 if (resumeForm) {
