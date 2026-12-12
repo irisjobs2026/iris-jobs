@@ -275,9 +275,12 @@ accept="application/pdf,.pdf" required>
       </label>
 
       <label class="full">Profile Photo / फोटो
-        <input type="file" id="resumePhoto" accept="image/*" required>
-      </label>
+  <input type="file" id="resumePhoto" accept="image/*" required>
+</label>
 
+<img id="resumePhotoPreview"
+     alt="Candidate Photo"
+     style="display:none;width:120px;height:140px;object-fit:cover;border-radius:8px;">
       <label>Resume Design / डिजाइन
         <select name="resumeDesign">
           <option value="Classic Blue">Classic Blue</option>
@@ -698,6 +701,23 @@ if (downloadResumePDF) {
     }
 
     window.print();
+  });
+}
+// RESUME PHOTO PREVIEW
+const resumePhotoInput = document.getElementById("resumePhoto");
+const resumePhotoPreview = document.getElementById("resumePhotoPreview");
+
+if (resumePhotoInput && resumePhotoPreview) {
+  resumePhotoInput.addEventListener("change", function() {
+    const photo = this.files[0];
+
+    if (photo) {
+      resumePhotoPreview.src = URL.createObjectURL(photo);
+      resumePhotoPreview.style.display = "block";
+    } else {
+      resumePhotoPreview.style.display = "none";
+      resumePhotoPreview.src = "";
+    }
   });
 }
 const resumeForm = document.getElementById("resumeBuilderForm");
