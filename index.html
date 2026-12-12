@@ -126,18 +126,6 @@ footer{background:var(--green);color:white;padding:25px 18px;text-align:center}
 </select>
 </label>
 
-<div class="full" id="workExperienceSection" hidden>
-<h3>Work Experience / कार्य अनुभव</h3>
-<p>आप अधिकतम 10 कंपनियों का अनुभव जोड़ सकते हैं।</p>
-
-<div id="experienceEntries"></div>
-
-<button type="button" class="btn" id="addExperience">
-+ Add Company
-</button>
-
-<p id="totalExperience"></p>
-</div>
 <label>Preferred work location / पसंदीदा स्थान<input name="preferredLocation"></label>
 <label class="full">Profile Photo from Gallery / प्रोफाइल फोटो *
 <input type="file" id="photoInput" accept="image/*">
@@ -256,126 +244,7 @@ const departments=["Front Office","Housekeeping","F&B Service","F&B Production",
 console.log("Department dropdown:", document.getElementById('departmentSelect'));
 document.getElementById('departments').innerHTML=departments.map(d=>`<div class="card dept">✦ ${d}</div>`).join('');
 document.getElementById('departmentSelect').innerHTML='<option value="">Select department</option>'+departments.map(d=>`<option>${d}</option>`).join('');
-const experienceType = document.getElementById('experienceType');
-const experienceSection = document.getElementById('workExperienceSection');
-const experienceEntries = document.getElementById('experienceEntries');
-const addExperience = document.getElementById('addExperience');
 
-function updateExperienceSection() {
-  const isExperienced = experienceType.value === 'Experienced';
-
-  experienceSection.hidden = !isExperienced;
-
-  experienceSection.querySelectorAll('input').forEach(function(input) {
-    input.disabled = !isExperienced;
-  });
-
-addExperience.disabled = !isExperienced;
-}
-if (experienceType && experienceSection && experienceEntries && addExperience) {
-experienceType.addEventListener('change', updateExperienceSection);
-
-addExperience.addEventListener('click', function() {  if (experienceEntries.children.length >= 10) {
-alert('Maximum 10 companies allowed.');
-return;
-}
-
-  const entry = document.createElement('div');
-  entry.className = 'card';
-  entry.style.marginBottom = '12px';
-
-  entry.innerHTML = `
-    <h4>Company Experience</h4>
-
-    <label>Company Name
-      <input type="text" class="exp-company" required>
-    </label>
-
-    <label>Job Position
-      <input type="text" class="exp-position" required>
-    </label>
-
-    <label>Joining Date
-      <input type="date" class="exp-start" required>
-    </label>
-
-    <label>Leaving Date
-      <input type="date" class="exp-end">
-    </label>
-
-    <p class="exp-duration">Experience Duration: —</p>
-
-    <label>
-      <input type="checkbox" class="exp-current"
-      style="display:inline;width:auto">
-      Currently working here
-    </label>
-
-    <button type="button" class="btn remove-exp">
-      Remove Company
-    </button>
-  `;
-
-  const current = entry.querySelector('.exp-current');
-  const startDate = entry.querySelector('.exp-start');
-  const endDate = entry.querySelector('.exp-end');
-  const durationText = entry.querySelector('.exp-duration');
-
-  function calculateDuration() {
-    if (!startDate.value) return;
-
-    if (!current.checked && !endDate.value) {
-      durationText.textContent = 'Experience Duration: —';
-      return;
-    }
-
-    const start = new Date(startDate.value + 'T00:00:00');
-    const end = current.checked
-      ? new Date()
-      : new Date(endDate.value + 'T00:00:00');
-
-    if (end < start) {
-      durationText.textContent = 'Please check the dates.';
-      return;
-    }
-
-    let years = end.getFullYear() - start.getFullYear();
-    let months = end.getMonth() - start.getMonth();
-    let days = end.getDate() - start.getDate();
-
-    if (days < 0) {
-      months--;
-      days += new Date(end.getFullYear(), end.getMonth(), 0).getDate();
-    }
-
-    if (months < 0) {
-      years--;
-      months += 12;
-    }
-
-    durationText.textContent =
-      `Experience Duration: ${years} Years, ${months} Months, ${days} Days`;
-  }
-
-  startDate.addEventListener('change', calculateDuration);
-  endDate.addEventListener('change', calculateDuration);
-
-  current.addEventListener('change', function() {
-    endDate.disabled = current.checked;
-    endDate.required = !current.checked;
-    if (current.checked) endDate.value = '';
-    calculateDuration();
-  });
-
-  entry.querySelector('.remove-exp').addEventListener('click', function() {
-    entry.remove();
-  });
-
-  experienceEntries.appendChild(entry);
-});
-
-  updateExperienceSection();
-}
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxOUMOFf-nQMwH1vjKzvhHZWL-kz7SAkv0ehhDFBlHnOVykVpRP_kQDo4t6dlj6e7lu/exec';
 
 document.getElementById('application').addEventListener('submit', async e => {
@@ -422,20 +291,7 @@ if (resumeFile) {
   data.resumeFileName = resumeFile.name;
   data.resumeMimeType = resumeFile.type;
 }
- data.workExperience = [];
 
-if (experienceType.value === 'Experienced') {
-  data.workExperience = Array.from(experienceEntries.children).map(function(entry) {
-    return {
-      companyName: entry.querySelector('.exp-company').value,
-      position: entry.querySelector('.exp-position').value,
-      joiningDate: entry.querySelector('.exp-start').value,
-      leavingDate: entry.querySelector('.exp-end').value,
-      currentlyWorking: entry.querySelector('.exp-current').checked,
-      duration: entry.querySelector('.exp-duration').textContent
-    };
-  });
-}
  delete data.consent;
  button.disabled = true;
  button.textContent = 'Submitting…';
