@@ -575,6 +575,8 @@ function addPreviousJob() {
 function updateResumeExperienceSection() {
   const experienced = resumeExperienceSelect.value === "Experienced";
 
+  console.log("Selected Experience:", resumeExperienceSelect.value);
+  
   resumeExperienceSection.hidden = !experienced;
 
   if (experienced && resumeExperienceEntries.children.length === 0) {
