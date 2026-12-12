@@ -19,6 +19,61 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}label{f
 .notice{background:#fff8dc;border:1px solid #f2d778;border-radius:10px;padding:12px;font-size:13px}
 footer{background:var(--green);color:white;padding:25px 18px;text-align:center}
 @media(max-width:650px){header{align-items:flex-start;flex-direction:column}form{grid-template-columns:1fr}.full{grid-column:auto}.hero{padding:48px 20px}}
+/* IRIS HORECA HUB RESUME PDF PRINT STYLE */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #resumeBuilder,
+  #resumeBuilder * {
+    visibility: visible;
+  }
+
+  #resumeBuilder {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 15px;
+    background: white;
+  }
+
+  #resumeBuilder .btn,
+  #resumeBuilder button,
+  #resumeBuilder input[type="file"],
+  #resumeBuilder input[type="checkbox"] {
+    display: none !important;
+  }
+
+  #resumeBuilder .card {
+    box-shadow: none;
+    border: none;
+  }
+
+  #resumeBuilder form {
+    display: block;
+  }
+
+  #resumeBuilder label {
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  #resumeBuilder input,
+  #resumeBuilder textarea,
+  #resumeBuilder select {
+    border: none;
+    padding: 3px 0;
+    background: white;
+    color: black;
+  }
+
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+}
 </style>
 </head>
 <body>
