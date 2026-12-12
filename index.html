@@ -690,7 +690,86 @@ if (
   updateResumeExperienceSection();
 }
   // RESUME BUILDER FORM SUBMIT
-// IRIS HORECA HUB - RESUME PDF DOWNLOAD
+// BUILD PROFESSIONAL RESUME
+function buildResumePrintPreview() {
+  const form = document.getElementById("resumeBuilderForm");
+  const printArea = document.getElementById("resumePrintArea");
+
+  const getValue = name =>
+    form.querySelector(`[name="${name}"]`)?.value || "";
+
+  const safe = value => String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[char]));
+
+  const photo = document.getElementById("resumePhotoPreview");
+  const photoHTML = photo && photo.src && photo.style.display !== "none"
+    ? `<img src="${photo.src}" class="resume-print-photo">`
+    : "";
+
+  const jobs = Array.from(
+    document.querySelectorAll("#resumeExperienceEntries .previous-job-entry")
+  );
+
+  const jobsHTML = jobs.map(job => {
+    const company = job.querySelector(".previous-company").value;
+    const position = job.querySelector(".previous-position").value;
+    const joining = job.querySelector(".previous-joining-date").value;
+    const leaving = job.querySelector(".previous-leaving-date").value;
+    const current = job.querySelector(".currently-working").checked;
+    const responsibilities = job.querySelector(".previous-responsibilities").value;
+
+    return `
+      <div class="resume-print-job">
+        <h3>${safe(position)}</h3>
+        <strong>${safe(company)}</strong>
+        <p>${safe(joining)} – ${current ? "Currently Working" : safe(leaving)}</p>
+        <p>${safe(responsibilities)}</p>
+      </div>
+    `;
+  }).join("");
+
+  printArea.innerHTML = `
+    <div class="professional-resume">
+      <header class="resume-print-header">
+        <div>
+          <h1>${safe(getValue("fullName"))}</h1>
+          <h3>${safe(getValue("position"))}</h3>
+          <p>${safe(getValue("department"))} | ${safe(getValue("experience"))}</p>
+          <p>${safe(getValue("mobile"))} | ${safe(getValue("email"))}</p>
+        </div>
+        ${photoHTML}
+      </header>
+
+      <h2>PROFILE SUMMARY</h2>
+      <p>${safe(getValue("profile"))}</p>
+
+      <h2>WORK EXPERIENCE</h2>
+      ${jobsHTML || `<p>${safe(getValue("workExperience"))}</p>`}
+
+      <h2>EDUCATION</h2>
+      <p>${safe(getValue("education"))}</p>
+
+      <h2>SKILLS</h2>
+      <p>${safe(getValue("skills"))}</p>
+
+      <h2>LANGUAGES</h2>
+      <p>${safe(getValue("languages"))}</p>
+
+      <h2>PRESENT ADDRESS</h2>
+      <p>${safe(getValue("presentAddress"))}</p>
+
+      <footer class="resume-print-footer">
+        Created with IRIS HORECA HUB
+      </footer>
+    </div>
+  `;
+}
+  // IRIS HORECA HUB - RESUME PDF DOWNLOAD
 const downloadResumePDF = document.getElementById("downloadResumePDF");
 
 if (downloadResumePDF) {
@@ -701,10 +780,11 @@ if (downloadResumePDF) {
       return;
     }
 
+    buildResumePrintPreview();
     window.print();
   });
 }
-// RESUME PHOTO PREVIEW
+  // RESUME PHOTO PREVIEW
 const resumePhotoInput = document.getElementById("resumePhoto");
 const resumePhotoPreview = document.getElementById("resumePhotoPreview");
 
