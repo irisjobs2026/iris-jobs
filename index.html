@@ -25,11 +25,10 @@ footer{background:var(--green);color:white;padding:25px 18px;text-align:center}
     visibility: hidden;
   }
 
-  #resumeBuilder,
-  #resumeBuilder * {
-    visibility: visible;
-  }
-
+  #resumePrintArea,
+#resumePrintArea * {
+  visibility: visible;
+}
   #resumeBuilder {
     position: absolute;
     left: 0;
@@ -50,29 +49,25 @@ footer{background:var(--green);color:white;padding:25px 18px;text-align:center}
     box-shadow: none;
     border: none;
   }
+  
+ @page {
+  size: A4;
+  margin: 15mm;
+}
 
-  #resumeBuilder form {
-    display: block;
-  }
+/* PROFESSIONAL RESUME DESIGN */
 
-  #resumeBuilder label {
-    display: block;
-    margin-bottom: 12px;
-  }
+#resumeBuilderForm {
+  display: none !important;
+}
 
-  #resumeBuilder input,
-  #resumeBuilder textarea,
-  #resumeBuilder select {
-    border: none;
-    padding: 3px 0;
-    background: white;
-    color: black;
-  }
-
-  @page {
-    size: A4;
-    margin: 15mm;
-  }
+#resumePrintArea {
+  display: block !important;
+  width: 100%;
+  background: white;
+  color: #24332f;
+  font-family: Arial, sans-serif;
+}
 }
 </style>
 </head>
