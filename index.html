@@ -1286,7 +1286,7 @@ if (startResumeVoice && resumeVoiceStatus) {
     recognition.onresult = function (event) {
 
   const spokenText =
-    event.results[0][0].transcript;
+    event.results[0][0].transcript.trim();
 
   const selectedField = resumeVoiceField
     ? resumeVoiceField.value
@@ -1308,7 +1308,45 @@ if (startResumeVoice && resumeVoiceStatus) {
     return;
   }
 
-  targetField.value = spokenText;
+  // DATE OF BIRTH
+  if (selectedField === "dateOfBirth") {
+
+    const dateMatch = spokenText.match(
+      /^(\d{1,2})[\/\-\s](\d{1,2})[\/\-\s](\d{4})$/
+    );
+
+    if (!dateMatch) {
+      resumeVoiceStatus.textContent =
+        "Speak date as DD MM YYYY. Example: 15 12 1995.";
+      return;
+    }
+
+    const day = Number(dateMatch[1]);
+    const month = Number(dateMatch[2]);
+    const year = Number(dateMatch[3]);
+
+    const date = new Date(year, month - 1, day);
+
+    if (
+      date.getFullYear() !== year ||
+      date.getMonth() !== month - 1 ||
+      date.getDate() !== day
+    ) {
+      resumeVoiceStatus.textContent =
+        "Invalid date. Please try again.";
+      return;
+    }
+
+    targetField.value =
+      year + "-" +
+      String(month).padStart(2, "0") + "-" +
+      String(day).padStart(2, "0");
+
+  } else {
+
+    targetField.value = spokenText;
+
+  }
 
   targetField.dispatchEvent(
     new Event("input", { bubbles: true })
@@ -1322,7 +1360,7 @@ if (startResumeVoice && resumeVoiceStatus) {
     "Field filled: " + selectedField;
 
 };
-    recognition.onerror = function (event) {
+     recognition.onerror = function (event) {
   resumeVoiceStatus.textContent =
     "Voice error: " + event.error + ". Please try again.";
 };
