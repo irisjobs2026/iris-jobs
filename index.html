@@ -19,43 +19,11 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}label{f
 .notice{background:#fff8dc;border:1px solid #f2d778;border-radius:10px;padding:12px;font-size:13px}
 footer{background:var(--green);color:white;padding:25px 18px;text-align:center}
 @media(max-width:650px){header{align-items:flex-start;flex-direction:column}form{grid-template-columns:1fr}.full{grid-column:auto}.hero{padding:48px 20px}}
-/* IRIS HORECA HUB RESUME PDF PRINT STYLE */
-@media print {
-  body * {
-    visibility: hidden;
-  }
+/* =====================================
+   IRIS HORECA HUB - RESUME DESIGNS
+===================================== */
 
-  #resumePrintArea,
-#resumePrintArea * {
-  visibility: visible;
-}
-  #resumeBuilder {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    padding: 15px;
-    background: white;
-  }
-
-  #resumeBuilder .btn,
-  #resumeBuilder button,
-  #resumeBuilder input[type="file"],
-  #resumeBuilder input[type="checkbox"] {
-    display: none !important;
-  }
-
-  #resumeBuilder .card {
-    box-shadow: none;
-    border: none;
-  }
-  
- @page {
-  size: A4;
-  margin: 15mm;
-}
-
-/* PROFESSIONAL RESUME DESIGN */
+/* COMMON RESUME SETTINGS */
 
 #resumeBuilderForm {
   display: none !important;
@@ -68,6 +36,219 @@ footer{background:var(--green);color:white;padding:25px 18px;text-align:center}
   color: #24332f;
   font-family: Arial, sans-serif;
 }
+
+.professional-resume {
+  width: 100%;
+  background: white;
+  color: #24332f;
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  padding: 22px;
+}
+
+.professional-resume h1 {
+  font-size: 27px;
+  margin: 0 0 6px;
+}
+
+.professional-resume h2 {
+  font-size: 16px;
+  margin: 22px 0 9px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid;
+}
+
+.professional-resume h3 {
+  font-size: 15px;
+  margin: 8px 0 4px;
+}
+
+.professional-resume p {
+  margin: 5px 0;
+  font-size: 13px;
+}
+
+.resume-print-header,
+.executive-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px;
+}
+
+.resume-print-photo {
+  width: 115px;
+  height: 135px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.resume-print-job {
+  margin-bottom: 16px;
+  break-inside: avoid;
+}
+
+/* =====================================
+   DESIGN 1 - CLASSIC BLUE
+===================================== */
+
+.classic-blue {
+  border-top: 8px solid #174a78;
+  padding: 22px;
+}
+
+.classic-blue .resume-print-header {
+  border-bottom: 2px solid #174a78;
+}
+
+.classic-blue h1,
+.classic-blue h2 {
+  color: #174a78;
+}
+
+.classic-blue h2 {
+  border-color: #174a78;
+}
+
+/* =====================================
+   DESIGN 2 - MODERN GREEN
+===================================== */
+
+.modern-green {
+  display: grid;
+  grid-template-columns: 32% 68%;
+  border: 1px solid #d5e4dc;
+}
+
+.modern-sidebar {
+  background: #103d35;
+  color: white;
+  padding: 20px 14px;
+  min-width: 0;
+}
+
+.modern-sidebar h1,
+.modern-sidebar h2,
+.modern-sidebar h3 {
+  color: white;
+}
+
+.modern-sidebar h2 {
+  border-color: #eab308;
+}
+
+.modern-sidebar .resume-print-photo {
+  display: block;
+  margin: 0 auto 18px;
+}
+
+.modern-sidebar p {
+  color: white;
+}
+
+.modern-main {
+  padding: 22px;
+  min-width: 0;
+}
+
+.modern-main h1,
+.modern-main h2 {
+  color: #103d35;
+}
+
+.modern-main h2 {
+  border-color: #eab308;
+}
+
+/* =====================================
+   DESIGN 3 - PROFESSIONAL EXECUTIVE
+===================================== */
+
+.executive-dark {
+  border-top: 10px solid #c49a42;
+  padding: 22px;
+  color: #292929;
+}
+
+.executive-header {
+  background: #252a30;
+  color: white;
+  border-bottom: 5px solid #c49a42;
+}
+
+.executive-header h1,
+.executive-header h3 {
+  color: #e8c36b;
+}
+
+.executive-header p {
+  color: white;
+}
+
+.executive-dark h2 {
+  color: #8b6928;
+  border-color: #c49a42;
+}
+
+.executive-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+/* RESUME FOOTER */
+
+.professional-resume footer {
+  background: transparent;
+  color: #777;
+  border-top: 1px solid #ddd;
+  padding: 12px 0;
+  margin-top: 22px;
+  text-align: center;
+  font-size: 11px;
+}
+
+/* PDF PRINT SETTINGS */
+
+@media print {
+  body {
+    background: white !important;
+  }
+
+  #resumeBuilder {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    background: white;
+  }
+
+  #resumePrintArea {
+    position: relative;
+    width: 100%;
+  }
+
+  .professional-resume {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .resume-print-job {
+    break-inside: avoid;
+  }
+
+  .professional-resume h2 {
+    break-after: avoid;
+  }
+
+  .professional-resume footer {
+    break-inside: avoid;
+  }
 }
 </style>
 </head>
@@ -727,8 +908,9 @@ function buildResumePrintPreview() {
   const printArea = document.getElementById("resumePrintArea");
 
   const getValue = name =>
-    form.querySelector(`[name="${name}"]`)?.value || "";
+  form.querySelector(`[name="${name}"]`)?.value || "";
 
+const selectedDesign = getValue("resumeDesign");
   const safe = value => String(value).replace(/[&<>"']/g, char => ({
     "&": "&amp;",
     "<": "&lt;",
@@ -765,7 +947,7 @@ function buildResumePrintPreview() {
   }).join("");
 
   printArea.innerHTML = `
-    <div class="professional-resume">
+    <div class="professional-resume ${safe(selectedDesign)}">
       <header class="resume-print-header">
         <div>
           <h1>${safe(getValue("fullName"))}</h1>
@@ -811,6 +993,181 @@ function buildResumePrintPreview() {
       </footer>
     </div>
   `;
+}
+  function buildResumePrintPreview() {
+  const form = document.getElementById("resumeBuilderForm");
+  const printArea = document.getElementById("resumePrintArea");
+
+  const getValue = name =>
+    form.querySelector(`[name="${name}"]`)?.value || "";
+
+  const selectedDesign = getValue("resumeDesign");
+
+  const safe = value => String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[char]));
+
+  const photo = document.getElementById("resumePhotoPreview");
+
+  const photoHTML = photo && photo.src &&
+    photo.style.display !== "none"
+    ? `<img src="${photo.src}" class="resume-print-photo">`
+    : "";
+
+  const jobs = Array.from(
+    document.querySelectorAll(
+      "#resumeExperienceEntries .previous-job-entry"
+    )
+  );
+
+  const jobsHTML = jobs.map(job => {
+    const company = job.querySelector(".previous-company")?.value || "";
+    const position = job.querySelector(".previous-position")?.value || "";
+    const joining = job.querySelector(".previous-joining-date")?.value || "";
+    const leaving = job.querySelector(".previous-leaving-date")?.value || "";
+    const current = job.querySelector(".currently-working")?.checked;
+    const responsibilities =
+      job.querySelector(".previous-responsibilities")?.value || "";
+
+    return `
+      <div class="resume-print-job">
+        <h3>${safe(position)}</h3>
+        <strong>${safe(company)}</strong>
+        <p>${safe(joining)} – ${
+          current ? "Currently Working" : safe(leaving)
+        }</p>
+        <p>${safe(responsibilities)}</p>
+      </div>
+    `;
+  }).join("");
+
+  const experienceHTML = jobsHTML ||
+    `<p>${safe(getValue("workExperience"))}</p>`;
+
+  const personalHTML = `
+    <h2>PERSONAL INFORMATION</h2>
+    <p><strong>Father's Name:</strong> ${safe(getValue("fatherName"))}</p>
+    <p><strong>Date of Birth:</strong> ${safe(getValue("dateOfBirth"))}</p>
+    <p><strong>Nationality:</strong> ${safe(getValue("nationality"))}</p>
+    <p><strong>Gender:</strong> ${safe(getValue("gender"))}</p>
+    <p><strong>Marital Status:</strong> ${safe(getValue("maritalStatus"))}</p>
+  `;
+
+  const contactHTML = `
+    <p>${safe(getValue("mobile"))}</p>
+    <p>${safe(getValue("email"))}</p>
+    <p>${safe(getValue("presentAddress"))}</p>
+  `;
+
+  const profileHTML = `
+    <h2>PROFILE SUMMARY</h2>
+    <p>${safe(getValue("profile"))}</p>
+  `;
+
+  const educationHTML = `
+    <h2>EDUCATION</h2>
+    <p>${safe(getValue("education"))}</p>
+  `;
+
+  const skillsHTML = `
+    <h2>SKILLS</h2>
+    <p>${safe(getValue("skills"))}</p>
+  `;
+
+  const languagesHTML = `
+    <h2>LANGUAGES</h2>
+    <p>${safe(getValue("languages"))}</p>
+  `;
+
+  let resumeHTML = "";
+
+  if (selectedDesign === "Classic Blue") {
+    resumeHTML = `
+      <div class="professional-resume classic-blue">
+        <header class="resume-print-header">
+          <div>
+            <h1>${safe(getValue("fullName"))}</h1>
+            <h3>${safe(getValue("position"))}</h3>
+            <p>${safe(getValue("department"))} |
+              ${safe(getValue("experience"))}</p>
+            ${contactHTML}
+          </div>
+          ${photoHTML}
+        </header>
+        ${profileHTML}
+        <h2>WORK EXPERIENCE</h2>
+        ${experienceHTML}
+        ${educationHTML}
+        ${skillsHTML}
+        ${languagesHTML}
+        ${personalHTML}
+        <footer>Created with IRIS HORECA HUB</footer>
+      </div>
+    `;
+  }
+
+  else if (selectedDesign === "Modern") {
+    resumeHTML = `
+      <div class="professional-resume modern-green">
+        <aside class="modern-sidebar">
+          ${photoHTML}
+          <h1>${safe(getValue("fullName"))}</h1>
+          <h3>${safe(getValue("position"))}</h3>
+          <p>${safe(getValue("department"))}</p>
+          <h2>CONTACT</h2>
+          ${contactHTML}
+          ${skillsHTML}
+          ${languagesHTML}
+          ${personalHTML}
+        </aside>
+
+        <main class="modern-main">
+          ${profileHTML}
+          <h2>WORK EXPERIENCE</h2>
+          ${experienceHTML}
+          ${educationHTML}
+          <footer>Created with IRIS HORECA HUB</footer>
+        </main>
+      </div>
+    `;
+  }
+
+  else {
+    resumeHTML = `
+      <div class="professional-resume executive-dark">
+        <header class="executive-header">
+          ${photoHTML}
+          <div>
+            <h1>${safe(getValue("fullName"))}</h1>
+            <h3>${safe(getValue("position"))}</h3>
+            <p>${safe(getValue("department"))} |
+              ${safe(getValue("experience"))}</p>
+            ${contactHTML}
+          </div>
+        </header>
+        ${profileHTML}
+        <h2>PROFESSIONAL EXPERIENCE</h2>
+        ${experienceHTML}
+        <div class="executive-columns">
+          <section>
+            ${educationHTML}
+            ${skillsHTML}
+          </section>
+          <section>
+            ${languagesHTML}
+            ${personalHTML}
+          </section>
+        </div>
+        <footer>Created with IRIS HORECA HUB</footer>
+      </div>
+    `;
+  }
+
+  printArea.innerHTML = resumeHTML;
 }
   // IRIS HORECA HUB - RESUME PDF DOWNLOAD
 const downloadResumePDF = document.getElementById("downloadResumePDF");
