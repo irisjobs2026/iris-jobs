@@ -481,6 +481,26 @@ accept="application/pdf,.pdf" required>
   <div class="card">
     <form id="resumeBuilderForm">
 
+       <!-- MULTILINGUAL VOICE ASSISTANT -->
+<div class="full" id="resumeVoiceAssistant">
+
+  <h3>🎙️ Voice Resume Assistant</h3>
+
+  <p>
+    Speak in Hindi, English, Gujarati, Bengali,
+    Nepali, Rajasthani or another supported language.
+    Your details will be converted into English.
+  </p>
+
+  <button type="button" class="btn" id="startResumeVoice">
+    🎤 Start Speaking
+  </button>
+
+  <p id="resumeVoiceStatus">
+    Ready to listen.
+  </p>
+
+</div>
       <label>Full Name / पूरा नाम
         <input type="text" name="fullName" required>
       </label>
@@ -1194,6 +1214,56 @@ if (downloadResumePDF) {
     buildResumePrintPreview();
     window.print();
   });
+}
+   // MULTILINGUAL RESUME VOICE ASSISTANT
+
+const startResumeVoice = document.getElementById("startResumeVoice");
+const resumeVoiceStatus = document.getElementById("resumeVoiceStatus");
+
+if (startResumeVoice && resumeVoiceStatus) {
+
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    resumeVoiceStatus.textContent =
+      "Voice recognition is not supported in this browser.";
+    startResumeVoice.disabled = true;
+  } else {
+
+    const recognition = new SpeechRecognition();
+
+    recognition.lang = "hi-IN";
+    recognition.continuous = false;
+    recognition.interimResults = false;
+
+    startResumeVoice.addEventListener("click", function () {
+
+      resumeVoiceStatus.textContent =
+        "Listening... Please speak now.";
+
+      recognition.start();
+    });
+
+    recognition.onresult = function (event) {
+
+      const spokenText =
+        event.results[0][0].transcript;
+
+      resumeVoiceStatus.textContent =
+        "You said: " + spokenText;
+
+    };
+
+    recognition.onerror = function () {
+      resumeVoiceStatus.textContent =
+        "Voice error. Please try again.";
+    };
+
+    recognition.onend = function () {
+      startResumeVoice.disabled = false;
+    };
+  }
 }
   // RESUME PHOTO PREVIEW
 const resumePhotoInput = document.getElementById("resumePhoto");
