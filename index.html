@@ -241,7 +241,39 @@ footer{background:var(--green);color:white;padding:25px 18px;text-align:center}
   text-align: center;
   font-size: 11px;
 }
+/* RESUME CONTACT ICONS */
 
+.resume-contact-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 7px 0;
+  overflow-wrap: anywhere;
+}
+
+.resume-contact-icon {
+  display: inline-block;
+  min-width: 20px;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.classic-blue .resume-contact-icon {
+  color: #174a78;
+}
+
+.modern-sidebar .resume-contact-icon {
+  color: #eab308;
+}
+
+.executive-header .resume-contact-icon {
+  color: #e8c36b;
+}
+
+.executive-dark .resume-contact-icon {
+  color: #c49a42;
+}
+   
 /* =====================================
    A4 PDF PRINT SETTINGS
 ===================================== */
@@ -1027,11 +1059,21 @@ if (
   `;
 
   const contactHTML = `
-    <p>${safe(getValue("mobile"))}</p>
-    <p>${safe(getValue("email"))}</p>
-    <p>${safe(getValue("presentAddress"))}</p>
-  `;
+  <p class="resume-contact-line">
+    <span class="resume-contact-icon">☎</span>
+    ${safe(getValue("mobile"))}
+  </p>
 
+  <p class="resume-contact-line">
+    <span class="resume-contact-icon">✉</span>
+    ${safe(getValue("email"))}
+  </p>
+
+  <p class="resume-contact-line">
+    <span class="resume-contact-icon">📍</span>
+    ${safe(getValue("presentAddress"))}
+  </p>
+`;
   const profileHTML = `
     <h2>PROFILE SUMMARY</h2>
     <p>${safe(getValue("profile"))}</p>
