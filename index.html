@@ -1257,9 +1257,10 @@ if (startResumeVoice && resumeVoiceStatus) {
     const recognition = new SpeechRecognition();
 
     const resumeLanguage = document.getElementById("resumeLanguage");
-
+    const resumeVoiceField = document.getElementById("resumeVoiceField");
+    
      recognition.continuous = false;
-    recognition.interimResults = false;
+     recognition.interimResults = false;
 
     startResumeVoice.addEventListener("click", function () {
 
@@ -1274,19 +1275,47 @@ if (startResumeVoice && resumeVoiceStatus) {
 });
     recognition.onresult = function (event) {
 
-      const spokenText =
-        event.results[0][0].transcript;
+  const spokenText =
+    event.results[0][0].transcript;
 
-      resumeVoiceStatus.textContent =
-        "You said: " + spokenText;
+  const selectedField = resumeVoiceField
+    ? resumeVoiceField.value
+    : "";
 
-    };
+  if (!selectedField) {
+    resumeVoiceStatus.textContent =
+      "Please select a field before speaking.";
+    return;
+  }
 
-    recognition.onerror = function () {
-      resumeVoiceStatus.textContent =
-        "Voice error. Please try again.";
-    };
+  const targetField = document.querySelector(
+    '#resumeBuilderForm [name="' + selectedField + '"]'
+  );
 
+  if (!targetField) {
+    resumeVoiceStatus.textContent =
+      "Selected resume field was not found.";
+    return;
+  }
+
+  targetField.value = spokenText;
+
+  targetField.dispatchEvent(
+    new Event("input", { bubbles: true })
+  );
+
+  targetField.dispatchEvent(
+    new Event("change", { bubbles: true })
+  );
+
+  resumeVoiceStatus.textContent =
+    "Field filled: " + selectedField;
+
+};
+    recognition.onerror = function (event) {
+  resumeVoiceStatus.textContent =
+    "Voice error: " + event.error + ". Please try again.";
+};
     recognition.onend = function () {
       startResumeVoice.disabled = false;
     };
