@@ -1308,46 +1308,71 @@ if (startResumeVoice && resumeVoiceStatus) {
     return;
   }
 
-  // DATE OF BIRTH
-  if (selectedField === "dateOfBirth") {
+ // GENDER VOICE INPUT
+if (selectedField === "gender") {
 
-    const dateMatch = spokenText.match(
-      /(\d{1,2})[\s\/\-]+(\d{1,2})[\s\/\-]+(\d{4})/
-    );
+  const genderText = spokenText.trim().toLowerCase();
 
-    if (!dateMatch) {
-      resumeVoiceStatus.textContent =
-        "Speak date as 15 12 1995.";
-      return;
-    }
+  const genderOptions = {
+    "male": "Male",
+    "मेल": "Male",
+    "female": "Female",
+    "फीमेल": "Female",
+    "महिला": "Female",
+    "other": "Other",
+    "अन्य": "Other",
+    "prefer not to say": "Prefer not to say"
+  };
 
-    const day = Number(dateMatch[1]);
-    const month = Number(dateMatch[2]);
-    const year = Number(dateMatch[3]);
+  const matchedGender = genderOptions[genderText];
 
-    const date = new Date(year, month - 1, day);
-
-    if (
-      date.getFullYear() !== year ||
-      date.getMonth() !== month - 1 ||
-      date.getDate() !== day
-    ) {
-      resumeVoiceStatus.textContent =
-        "Invalid date. Please try again.";
-      return;
-    }
-
-    targetField.value =
-      year + "-" +
-      String(month).padStart(2, "0") + "-" +
-      String(day).padStart(2, "0");
-
-  } else {
-
-    targetField.value = spokenText;
-
+  if (!matchedGender) {
+    resumeVoiceStatus.textContent =
+      "Please speak Male, Female, Other, or Prefer not to say.";
+    return;
   }
-  targetField.dispatchEvent(
+
+  targetField.value = matchedGender;
+
+} else if (selectedField === "dateOfBirth") {
+
+  const dateMatch = spokenText.match(
+    /(\d{1,2})[\s\/\-]+(\d{1,2})[\s\/\-]+(\d{4})/
+  );
+
+  if (!dateMatch) {
+    resumeVoiceStatus.textContent =
+      "Speak date as 15 12 1995.";
+    return;
+  }
+
+  const day = Number(dateMatch[1]);
+  const month = Number(dateMatch[2]);
+  const year = Number(dateMatch[3]);
+
+  const date = new Date(year, month - 1, day);
+
+  if (
+    date.getFullYear() !== year ||
+    date.getMonth() !== month - 1 ||
+    date.getDate() !== day
+  ) {
+    resumeVoiceStatus.textContent =
+      "Invalid date. Please try again.";
+    return;
+  }
+
+  targetField.value =
+    year + "-" +
+    String(month).padStart(2, "0") + "-" +
+    String(day).padStart(2, "0");
+
+} else {
+
+  targetField.value = spokenText;
+
+}
+   targetField.dispatchEvent(
     new Event("input", { bubbles: true })
   );
 
