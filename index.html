@@ -1378,12 +1378,35 @@ if (selectedField === "gender") {
   );
 
   const convertedDateText = convertedWords.join(" ");
-   
-  const numericDate = convertedDateText.match(
+
+  const yearWords = {
+    "nineteen ninety": "1990",
+    "nineteen ninety one": "1991",
+    "nineteen ninety two": "1992",
+    "nineteen ninety three": "1993",
+    "nineteen ninety four": "1994",
+    "nineteen ninety five": "1995",
+    "nineteen ninety six": "1996",
+    "nineteen ninety seven": "1997",
+    "nineteen ninety eight": "1998",
+    "nineteen ninety nine": "1999",
+    "two thousand": "2000"
+  };
+
+  let finalDateText = convertedDateText;
+
+  for (const phrase in yearWords) {
+    finalDateText = finalDateText.replace(
+      phrase,
+      yearWords[phrase]
+    );
+  } 
+  
+   const numericDate = finalDateText.match(
   /(\d{1,2})[\s\/\-]+(\d{1,2})[\s\/\-]+(\d{4})/
 );
 
-const namedDate = convertedDateText.match(
+const namedDate = finalDateText.match(
   /(\d{1,2})\s+([a-z]+)\s+(\d{4})/
 );
   if (numericDate) {
