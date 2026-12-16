@@ -1356,7 +1356,17 @@ if (selectedField === "gender") {
   }
 
   targetField.value = matchedMarital;
-   
+} else if (selectedField === "nationality") {
+
+  const nationalityText = spokenText.trim();
+
+  if (!nationalityText) {
+    resumeVoiceStatus.textContent =
+      "Please speak your nationality.";
+    return;
+  }
+
+  targetField.value = nationalityText;   
 } else if (selectedField === "dateOfBirth") {
 
   const dateText = spokenText
