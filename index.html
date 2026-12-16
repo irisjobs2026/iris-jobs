@@ -1478,16 +1478,30 @@ const namedDate = finalDateText.match(
 } else {
 
   if (selectedField === "presentAddress") {
-    targetField.value = spokenText
+
+    let addressText = spokenText;
+
+    addressText = addressText
       .replace(/क[\s]*मा/g, ",")
       .replace(/कॉ[\s]*मा/g, ",")
+      .replace(/कॉमा/g, ",")
       .replace(/कॉम/g, ",")
       .replace(/कोमा/g, ",")
       .replace(/\bcomma\b/gi, ",")
       .replace(/\bperiod\b/gi, ".")
       .replace(/\bfull stop\b/gi, ".");
+
+    addressText = addressText
+      .replace(/\s+,/g, ",")
+      .replace(/,\s*/g, ", ")
+      .trim();
+
+    targetField.value = addressText;
+
   } else {
+
     targetField.value = spokenText;
+
   }
 
 }   
