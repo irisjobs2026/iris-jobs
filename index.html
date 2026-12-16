@@ -1336,8 +1336,11 @@ if (selectedField === "gender") {
 
 } else if (selectedField === "dateOfBirth") {
 
-  const dateText = spokenText.toLowerCase().trim();
-
+  const dateText = spokenText
+  .toLowerCase()
+  .trim()
+  .replace(/[.,]/g, " ")
+  .replace(/\s+/g, " ");
   const months = {
     january: 1, jan: 1,
     february: 2, feb: 2,
@@ -1354,15 +1357,35 @@ if (selectedField === "gender") {
   };
 
   let day, month, year;
+  
+   const numberWords = {
+    zero: 0, one: 1, two: 2, three: 3,
+    four: 4, five: 5, six: 6, seven: 7,
+    eight: 8, nine: 9, ten: 10,
+    eleven: 11, twelve: 12, thirteen: 13,
+    fourteen: 14, fifteen: 15, sixteen: 16,
+    seventeen: 17, eighteen: 18, nineteen: 19,
+    twenty: 20, thirty: 30, forty: 40,
+    fifty: 50
+  };
 
-  const numericDate = dateText.match(
-    /(\d{1,2})[\s\/\-]+(\d{1,2})[\s\/\-]+(\d{4})/
+  const words = dateText.split(" ");
+
+  const convertedWords = words.map(word =>
+    numberWords[word] !== undefined
+      ? String(numberWords[word])
+      : word
   );
 
-  const namedDate = dateText.match(
-    /(\d{1,2})\s+([a-z]+)\s+(\d{4})/
-  );
+  const convertedDateText = convertedWords.join(" ");
+   
+  const numericDate = convertedDateText.match(
+  /(\d{1,2})[\s\/\-]+(\d{1,2})[\s\/\-]+(\d{4})/
+);
 
+const namedDate = convertedDateText.match(
+  /(\d{1,2})\s+([a-z]+)\s+(\d{4})/
+);
   if (numericDate) {
     day = Number(numericDate[1]);
     month = Number(numericDate[2]);
