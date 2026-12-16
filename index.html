@@ -1287,6 +1287,7 @@ if (startResumeVoice && resumeVoiceStatus) {
 
   const spokenText =
     event.results[0][0].transcript.trim();
+  console.log("Voice Transcript:", spokenText);
 
   const selectedField = resumeVoiceField
     ? resumeVoiceField.value
@@ -1496,8 +1497,11 @@ const namedDate = finalDateText.match(
       .replace(/,\s*/g, ", ")
       .trim();
 
-    targetField.value = addressText;
+    const existingAddress = targetField.value.trim();
 
+targetField.value = existingAddress
+  ? existingAddress + ", " + addressText
+  : addressText;
   } else {
 
     targetField.value = spokenText;
