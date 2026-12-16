@@ -1477,7 +1477,14 @@ const namedDate = finalDateText.match(
 
 } else {
 
+  if (selectedField === "presentAddress") {
+  targetField.value = spokenText
+    .replace(/\bcomma\b/gi, ",")
+    .replace(/\bperiod\b/gi, ".")
+    .replace(/\bfull stop\b/gi, ".");
+} else {
   targetField.value = spokenText;
+}
 
 }
    targetField.dispatchEvent(
