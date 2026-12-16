@@ -1333,7 +1333,30 @@ if (selectedField === "gender") {
   }
 
   targetField.value = matchedGender;
+} else if (selectedField === "maritalStatus") {
 
+  const maritalText = spokenText.trim().toLowerCase();
+
+  const maritalOptions = {
+    "single": "Single",
+    "अविवाहित": "Single",
+    "married": "Married",
+    "विवाहित": "Married",
+    "other": "Other",
+    "अन्य": "Other",
+    "prefer not to say": "Prefer not to say"
+  };
+
+  const matchedMarital = maritalOptions[maritalText];
+
+  if (!matchedMarital) {
+    resumeVoiceStatus.textContent =
+      "Please speak Single, Married, Other, or Prefer not to say.";
+    return;
+  }
+
+  targetField.value = matchedMarital;
+   
 } else if (selectedField === "dateOfBirth") {
 
   const dateText = spokenText
