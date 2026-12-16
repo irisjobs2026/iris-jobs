@@ -1336,19 +1336,48 @@ if (selectedField === "gender") {
 
 } else if (selectedField === "dateOfBirth") {
 
-  const dateMatch = spokenText.match(
+  const dateText = spokenText.toLowerCase().trim();
+
+  const months = {
+    january: 1, jan: 1,
+    february: 2, feb: 2,
+    march: 3, mar: 3,
+    april: 4, apr: 4,
+    may: 5,
+    june: 6, jun: 6,
+    july: 7, jul: 7,
+    august: 8, aug: 8,
+    september: 9, sep: 9,
+    october: 10, oct: 10,
+    november: 11, nov: 11,
+    december: 12, dec: 12
+  };
+
+  let day, month, year;
+
+  const numericDate = dateText.match(
     /(\d{1,2})[\s\/\-]+(\d{1,2})[\s\/\-]+(\d{4})/
   );
 
-  if (!dateMatch) {
+  const namedDate = dateText.match(
+    /(\d{1,2})\s+([a-z]+)\s+(\d{4})/
+  );
+
+  if (numericDate) {
+    day = Number(numericDate[1]);
+    month = Number(numericDate[2]);
+    year = Number(numericDate[3]);
+
+  } else if (namedDate && months[namedDate[2]]) {
+    day = Number(namedDate[1]);
+    month = months[namedDate[2]];
+    year = Number(namedDate[3]);
+
+  } else {
     resumeVoiceStatus.textContent =
-      "Speak date as 15 12 1995.";
+      "Speak date like 15 December 1995 or 15 12 1995.";
     return;
   }
-
-  const day = Number(dateMatch[1]);
-  const month = Number(dateMatch[2]);
-  const year = Number(dateMatch[3]);
 
   const date = new Date(year, month - 1, day);
 
