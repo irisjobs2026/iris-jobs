@@ -1479,10 +1479,11 @@ const namedDate = finalDateText.match(
 
   if (selectedField === "presentAddress") {
   targetField.value = spokenText
-    .replace(/\bcomma\b/gi, ",")
-    .replace(/\bperiod\b/gi, ".")
-    .replace(/\bfull stop\b/gi, ".");
-} else {
+  .replace(/\bcomma\b/gi, ",")
+  .replace(/कमा/g, ",")
+  .replace(/कॉमा/g, ",")
+  .replace(/\bperiod\b/gi, ".")
+  .replace(/\bfull stop\b/gi, ".");} else {
   targetField.value = spokenText;
 }
 
