@@ -1482,7 +1482,8 @@ const namedDate = finalDateText.match(
       .replace(/क[\s]*मा/g, ",")
       .replace(/कॉ[\s]*मा/g, ",")
       .replace(/कॉम/g, ",")
-       .replace(/\bcomma\b/gi, ",")
+      .replace(/कोमा/g, ",")
+      .replace(/\bcomma\b/gi, ",")
       .replace(/\bperiod\b/gi, ".")
       .replace(/\bfull stop\b/gi, ".");
   } else {
