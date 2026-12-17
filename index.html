@@ -913,7 +913,7 @@ if (companyForm) {
     const reader = new FileReader();
 
     data.logoBase64 = await new Promise(function(resolve, reject) {
-      reader.onload = function() {
+      = function() {
         resolve(reader.result.split(',')[1]);
       };
       reader.onerror = reject;
