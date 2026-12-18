@@ -484,6 +484,17 @@ footer{background:var(--green);color:white;padding:25px 18px;text-align:center}
 
   </div>
 </section>
+<section id="propertyForms" class="wrap" hidden>
+  <h2 class="section-title" id="propertyFormTitle">HORECA Property Enquiry</h2>
+
+  <div class="card">
+    <button type="button" class="btn" onclick="document.getElementById('propertyForms').hidden=true; document.getElementById('propertyEnquiry').scrollIntoView({behavior:'smooth'});">
+      Back to Sale & Rent
+    </button>
+
+    <div id="propertyFormContent"></div>
+  </div>
+</section>   
 <section id="apply" class="wrap"><h2 class="section-title">Job Application / नौकरी के लिए आवेदन</h2>
 <div class="notice">Only share information needed for recruitment. Do not upload Aadhaar, bank details, passwords or other sensitive documents at this stage. आवेदन के लिए केवल जरूरी जानकारी दें।</div><br>
 <form id="application">
