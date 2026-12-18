@@ -349,40 +349,56 @@ footer{background:var(--green);color:white;padding:25px 18px;text-align:center}
 <nav><a href="#jobs">Jobs</a><a href="#apply">Apply / आवेदन</a><a href="#about">About</a></nav></header>
 <main>
 <div class="hero"><div class="wrap"><p>CAREERS • RECRUITMENT • HOSPITALITY</p><h1>Find your next opportunity.</h1><p>Hotel and hospitality opportunities in Ahmedabad and beyond. होटल और हॉस्पिटैलिटी में अपने करियर की नई शुरुआत करें।</p><a class="btn" href="#apply">Apply Now / आवेदन करें →</a></div></div>
-<section id="about" class="wrap"><h2 class="section-title">Recruitment for candidates and hotel employers</h2><div class="grid">
-<div class="card">
-  <h3>For Candidates</h3>
-  <p class="muted">Browse hospitality jobs and apply for suitable vacancies.</p>
-  <a href="#apply" class="btn">Job Apply</a>
+<section id="about" class="wrap">
+  <h2 class="section-title">One Place for All Your HORECA Needs</h2>
+
+  <div class="grid">
+
+    <div class="card">
+      <h3>Job Search & Recruitment</h3>
+      <p class="muted">Explore HORECA job opportunities, apply for suitable vacancies and receive updates about new jobs.</p>
+      <a href="#jobs" class="btn">Explore Jobs</a>
+    </div>
+
+    <div class="card">
+      <h3>HORECA Company Registration</h3>
+      <p class="muted">Register your Hotel, Restaurant, Café or any HORECA business for staff requirements and advance MIS reports.</p>
+      <a href="#partner" class="btn">Company Registration</a>
+    </div>
+
+    <div class="card">
+      <h3>Resume Builder</h3>
+      <p class="muted">Create your professional HORECA resume and download it in PDF format.</p>
+      <a href="#resumeBuilder" class="btn">Create Resume</a>
+    </div>
+
+    <div class="card">
+      <h3>HORECA Business Consultancy</h3>
+      <p class="muted">Get guidance for new openings, low sales, business improvement, operations and other HORECA challenges.</p>
+      <a href="#projectEnquiry" class="btn">Get Consultancy</a>
+    </div>
+
+    <div class="card">
+      <h3>HORECA Sale & Rent</h3>
+      <p class="muted">Explore HORECA properties and running or closed businesses available for sale or rent.</p>
+      <a href="#propertyEnquiry" class="btn">Explore Properties</a>
+    </div>
+
 </div>
+</section>
+
+<section id="projectEnquiry" class="wrap">
+     <h2 class="section-title">HORECA Business Consultancy</h2>
+
   <div class="card">
-  <h3>For Companies</h3>
-  <p class="muted">Register your Hotel, Restaurant, Café or Catering Business with IRIS.</p>
-  <a href="#partner" class="btn">Company Registration</a>
-</div>
- <div class="card">
-  <h3>Resume Builder</h3>
-  <p class="muted">Create your professional HORECA Resume with IRIS.</p>
-  <a href="#resumeBuilder" class="btn">Create Resume</a>
-</div>
+    <p class="muted">
+      From New Opening to Business Growth – Expert Guidance for Every HORECA Challenge.
+    </p>
 
-<div class="card">
-  <h3>New Project Opening</h3>
-  <p class="muted">Start your new Hotel, Restaurant, Café or Catering Business with IRIS consulting support.</p>
-  <a href="#projectEnquiry" class="btn">Project Registration</a>
-</div></div></section>
-<section id="partner" class="wrap">
-  <h2 class="section-title">Company Registration</h2>
+    <form id="projectEnquiryForm">
 
-  <div class="card">
-    <form id="companyForm">
-
-      <label>Company Name
-        <input type="text" name="companyName" required>
-      </label>
-
-      <label>Contact Person
-        <input type="text" name="contactPerson" required>
+      <label>Your Name
+        <input type="text" name="name" required>
       </label>
 
       <label>Mobile Number
@@ -390,49 +406,84 @@ footer{background:var(--green);color:white;padding:25px 18px;text-align:center}
       </label>
 
       <label>Email ID
-        <input type="email" name="email" required>
+        <input type="email" name="email">
       </label>
 
-      <label>Company Address
-        <textarea name="address" required></textarea>
+      <label>City
+        <input type="text" name="city" required>
       </label>
 
-<label>Industry / उद्योग
-  <select name="industry" required>
-    <option value="HORECA">HORECA</option>
-  </select>
-</label>
+      <label>Current Business / Work
+        <input type="text" name="currentWork">
+      </label>
 
-<label>Property Type / व्यवसाय का प्रकार
-  <select name="propertyType" required>
-    <option value="">Select Property Type</option>
-    <option>Hotel</option>
-    <option>Restaurant</option>
-    <option>Café</option>
-    <option>Resort</option>
-    <option>Banquet & Convention Centre</option>
-    <option>Catering Company</option>
-    <option>Cloud Kitchen</option>
-    <option>Bar & Lounge</option>
-    <option>QSR (Quick Service Restaurant)</option>
-    <option>Other HORECA Business</option>
-  </select>
-</label>
-<label>Company Logo / कंपनी का लोगो
-  <input type="file" id="companyLogo" accept="image/png,image/jpeg,image/webp">
-</label>
-<label>Employees Required / आवश्यक कर्मचारी
-  <div id="employeePositions">
-    Please select an Industry first.
-  </div>
-</label>
-      <button type="submit" class="btn">Register Company</button>
-      <p id="companyResult"></p>
+      <label>What support do you need?
+        <select name="consultancyType" required>
+          <option value="">Select Consultancy Type</option>
+          <option>New Business Setup</option>
+          <option>Business Improvement / Low Sales</option>
+          <option>Operations Management</option>
+          <option>Cost & Profit Management</option>
+          <option>Staff & Team Consultancy</option>
+          <option>Business Reopening</option>
+          <option>General HORECA Consultation</option>
+        </select>
+      </label>
+
+      <label>Explain Your Requirement
+        <textarea name="message" rows="5" required></textarea>
+      </label>
+
+      <button type="submit" class="btn">Submit Enquiry</button>
+      <p id="projectEnquiryResult"></p>
 
     </form>
   </div>
 </section>
- <section id="jobs" class="wrap"><h2 class="section-title">Explore Departments / विभाग</h2><div class="grid" id="departments"></div></section>
+<section id="jobs" class="wrap"><h2 class="section-title">Explore Departments / विभाग</h2><div class="grid" id="departments"></div></section>
+<section id="propertyEnquiry" class="wrap">
+  <h2 class="section-title">HORECA Sale & Rent</h2>
+
+  <p class="muted">
+    Find or list HORECA properties and running or closed businesses for sale or rent.
+  </p>
+
+  <div class="grid">
+
+    <div class="card">
+      <h3>Property for Rent</h3>
+      <p class="muted">List your HORECA property or running business for rent.</p>
+  <button type="button" class="btn" onclick="showPropertyForm('rentOwner')">
+  List Property for Rent
+</button>
+</div>
+
+<div class="card">
+     <h3>Looking for Rent</h3>
+      <p class="muted">Find a suitable HORECA property or business for rent.</p>
+      <button type="button" class="btn" onclick="showPropertyForm('rentSeeker')">
+  Find Rental Property
+</button>
+    </div>
+
+    <div class="card">
+      <h3>Property for Sale</h3>
+      <p class="muted">List your HORECA property or business for sale.</p>
+      <button type="button" class="btn" onclick="showPropertyForm('saleOwner')">
+  List Property for Sale
+</button> 
+    </div>
+
+    <div class="card">
+      <h3>Looking to Purchase</h3>
+      <p class="muted">Find a HORECA property or business to purchase.</p>
+      <button type="button" class="btn" onclick="showPropertyForm('buyer')">
+  Find Property to Buy
+</button> 
+    </div>
+
+  </div>
+</section>
 <section id="apply" class="wrap"><h2 class="section-title">Job Application / नौकरी के लिए आवेदन</h2>
 <div class="notice">Only share information needed for recruitment. Do not upload Aadhaar, bank details, passwords or other sensitive documents at this stage. आवेदन के लिए केवल जरूरी जानकारी दें।</div><br>
 <form id="application">
