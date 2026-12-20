@@ -1154,13 +1154,13 @@ if (companyForm) {
     const reader = new FileReader();
 
     data.logoBase64 = await new Promise(function(resolve, reject) {
-      = function() {
-        resolve(reader.result.split(',')[1]);
-      };
-      reader.onerror = reject;
-      reader.readAsDataURL(logoFile);
-    });
+  reader.onload = function() {
+    resolve(reader.result.split(',')[1]);
+  };
 
+  reader.onerror = reject;
+  reader.readAsDataURL(logoFile);
+});
     data.logoFileName = logoFile.name;
     data.logoMimeType = logoFile.type;
   }
