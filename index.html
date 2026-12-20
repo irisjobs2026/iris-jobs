@@ -738,6 +738,144 @@ document.getElementById('departmentSelect').innerHTML='<option value="">Select d
 
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxOUMOFf-nQMwH1vjKzvhHZWL-kz7SAkv0ehhDFBlHnOVykVpRP_kQDo4t6dlj6e7lu/exec';
 
+// SHOW HORECA PROPERTY ENQUIRY FORMS
+function showPropertyForm(type) {
+
+  const propertyForms = document.getElementById("propertyForms");
+  const propertyFormTitle = document.getElementById("propertyFormTitle");
+  const propertyFormContent = document.getElementById("propertyFormContent");
+
+  const forms = {
+
+    rentOwner: {
+      title: "List Your HORECA Property for Rent",
+      heading: "Property Owner Details",
+      extra: `
+        <label>Expected Monthly Rent
+          <input type="number" name="monthlyRent" required>
+        </label>
+        <label>Security Deposit
+          <input type="text" name="securityDeposit">
+        </label>
+      `
+    },
+
+    rentSeeker: {
+      title: "Find a HORECA Property for Rent",
+      heading: "Rental Requirement",
+      extra: `
+        <label>Monthly Rental Budget
+          <input type="text" name="rentalBudget" required>
+        </label>
+        <label>Preferred Location
+          <input type="text" name="preferredLocation" required>
+        </label>
+      `
+    },
+
+    saleOwner: {
+      title: "List Your HORECA Property for Sale",
+      heading: "Property Seller Details",
+      extra: `
+        <label>Expected Selling Price
+          <input type="text" name="sellingPrice" required>
+        </label>
+      `
+    },
+
+    buyer: {
+      title: "Find a HORECA Property to Purchase",
+      heading: "Purchase Requirement",
+      extra: `
+        <label>Purchase Budget
+          <input type="text" name="purchaseBudget" required>
+        </label>
+        <label>Preferred Location
+          <input type="text" name="preferredLocation" required>
+        </label>
+      `
+    }
+
+  };
+
+  const selectedForm = forms[type];
+
+  if (!selectedForm) return;
+
+  propertyFormTitle.textContent = selectedForm.title;
+
+  propertyFormContent.innerHTML = `
+    <h3>${selectedForm.heading}</h3>
+
+    <form id="propertyDetailForm">
+
+      <label>Your Name
+        <input type="text" name="name" required>
+      </label>
+
+      <label>Mobile Number
+        <input type="tel" name="mobile" required>
+      </label>
+
+      <label>Email
+        <input type="email" name="email">
+      </label>
+
+      <label>HORECA Business Type
+        <select name="businessType" required>
+          <option value="">Select Business Type</option>
+          <option>Hotel</option>
+          <option>Restaurant</option>
+          <option>Cafe</option>
+          <option>Bar / Lounge</option>
+          <option>Resort</option>
+          <option>Banquet</option>
+          <option>Catering</option>
+          <option>Cloud Kitchen</option>
+          <option>QSR</option>
+          <option>Other HORECA Business</option>
+        </select>
+      </label>
+
+      <label>Property / Business Status
+        <select name="businessStatus" required>
+          <option value="">Select Status</option>
+          <option>Running Business</option>
+          <option>Temporarily Closed</option>
+          <option>Permanently Closed</option>
+          <option>Vacant Property</option>
+          <option>New Setup</option>
+        </select>
+      </label>
+
+      <label>City
+        <input type="text" name="city" required>
+      </label>
+
+      <label>Property Location / Address
+        <textarea name="address" rows="3" required></textarea>
+      </label>
+
+      ${selectedForm.extra}
+
+      <label>Additional Details
+        <textarea name="details" rows="5"></textarea>
+      </label>
+
+    </form>
+
+    <p class="muted">
+      Enquiry submission connection will be added in the next step.
+    </p>
+  `;
+
+  propertyForms.hidden = false;
+
+  propertyForms.scrollIntoView({
+    behavior: "smooth"
+  });
+
+}
 document.getElementById('application').addEventListener('submit', async e => {
  e.preventDefault();
  const form = e.currentTarget;
