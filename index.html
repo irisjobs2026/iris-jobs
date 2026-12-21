@@ -962,16 +962,19 @@ function showPropertyForm(type) {
       </button>
 
         </form>
-    <p id="propertyResult" class="muted" role="status"></p>
+       <p id="propertyResult" class="muted" role="status"></p>
   `;
+
+  const propertyDetailForm = document.getElementById("propertyDetailForm");
+  const propertyResult = document.getElementById("propertyResult");
 
   propertyForms.hidden = false;
 
   propertyForms.scrollIntoView({
     behavior: "smooth"
   });
-
 }
+
 document.getElementById('application').addEventListener('submit', async e => {
  e.preventDefault();
  const form = e.currentTarget;
