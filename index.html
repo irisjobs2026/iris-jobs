@@ -967,7 +967,12 @@ function showPropertyForm(type) {
 
   const propertyDetailForm = document.getElementById("propertyDetailForm");
   const propertyResult = document.getElementById("propertyResult");
-
+  propertyDetailForm.addEventListener("submit", function(e) {
+    e.preventDefault();
+    propertyResult.textContent =
+      "Submission is not connected yet.";
+  });
+  
   propertyForms.hidden = false;
 
   propertyForms.scrollIntoView({
