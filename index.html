@@ -389,8 +389,8 @@ footer{background:var(--green);color:white;padding:25px 18px;text-align:center}
 <header><a class="brand" href="#"><img src="icon.svg" alt="">IRIS HORECA HUB</a>
 <nav><a href="#jobs">Jobs</a><a href="#apply">Apply / आवेदन</a><a href="#about">About</a></nav></header>
 <main>
-<div class="hero"><div class="wrap"><p>CAREERS • RECRUITMENT • HOSPITALITY</p><h1>Find your next opportunity.</h1><p>Hotel and hospitality opportunities in Ahmedabad and beyond. होटल और हॉस्पिटैलिटी में अपने करियर की नई शुरुआत करें।</p><a class="btn" href="#apply">Apply Now / आवेदन करें →</a></div></div>
-<section id="about" class="wrap">
+<div class="hero" data-home-section><div class="wrap"><p>CAREERS • RECRUITMENT • HOSPITALITY</p><h1>Find your next opportunity.</h1><p>Hotel and hospitality opportunities in Ahmedabad and beyond. होटल और हॉस्पिटैलिटी में अपने करियर की नई शुरुआत करें।</p><a class="btn" href="#apply">Apply Now / आवेदन करें →</a></div></div>
+<section id="about" class="wrap" data-home-section>
   <h2 class="section-title">One Place for All Your HORECA Needs</h2>
 
   <div class="grid">
@@ -1951,6 +1951,82 @@ if (data.experience === "Experienced") {
   });
 }
 if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js');
- // IRIS JOBS update test
+
+// Homepage navigation
+const homeSections = document.querySelectorAll("[data-home-section]");
+
+const homeTargets = [
+  "jobs",
+  "partner",
+  "resumeBuilder",
+  "projectEnquiry",
+  "propertyEnquiry"
+];
+
+// Add Back to Home button to each selected section
+homeTargets.forEach(function(id) {
+  const section = document.getElementById(id);
+
+  if (section && !section.querySelector(".back-home-btn")) {
+    const backButton = document.createElement("button");
+
+    backButton.type = "button";
+    backButton.className = "btn back-home-btn";
+    backButton.textContent = "← Back to Home";
+    backButton.style.marginBottom = "20px";
+
+    backButton.addEventListener("click", function() {
+      window.location.hash = "about";
+    });
+
+    section.insertBefore(backButton, section.firstChild);
+  }
+});
+
+// Show homepage and hide selected sections
+function showHomePage() {
+  homeSections.forEach(function(section) {
+    section.style.display = "";
+  });
+
+  homeTargets.forEach(function(id) {
+    const section = document.getElementById(id);
+    if (section) section.style.display = "none";
+  });
+}
+
+// Show only selected section
+function showSelectedPage(id) {
+  showHomePage();
+
+  homeSections.forEach(function(section) {
+    section.style.display = "none";
+  });
+
+  const section = document.getElementById(id);
+
+  if (section) {
+    section.style.display = "";
+  }
+}
+
+// Check selected page
+function updatePageFromHash() {
+  const id = window.location.hash.slice(1);
+
+  if (homeTargets.includes(id)) {
+    showSelectedPage(id);
+  } else {
+    showHomePage();
+  }
+
+  window.scrollTo(0, 0);
+}
+
+window.addEventListener("hashchange", updatePageFromHash);
+
+updatePageFromHash();
+ 
 </script>
-</body></html>
+</body>
+</html>
