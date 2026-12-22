@@ -1953,8 +1953,6 @@ if (data.experience === "Experienced") {
 if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js');
 
 // Homepage navigation
-const homeSections = document.querySelectorAll("[data-home-section]");
-
 const homeTargets = [
   "jobs",
   "partner",
@@ -1963,7 +1961,11 @@ const homeTargets = [
   "propertyEnquiry"
 ];
 
-// Add Back to Home button to each selected section
+const pageSections = document.querySelectorAll(
+  "main > .hero, main > section"
+);
+
+// Add Back to Home button
 homeTargets.forEach(function(id) {
   const section = document.getElementById(id);
 
@@ -1983,31 +1985,23 @@ homeTargets.forEach(function(id) {
   }
 });
 
-// Show homepage and hide selected sections
+// Show homepage only
 function showHomePage() {
-  homeSections.forEach(function(section) {
-    section.style.display = "";
-  });
+  pageSections.forEach(function(section) {
+    const isHome =
+      section.classList.contains("hero") ||
+      section.id === "about";
 
-  homeTargets.forEach(function(id) {
-    const section = document.getElementById(id);
-    if (section) section.style.display = "none";
+    section.style.display = isHome ? "" : "none";
   });
 }
 
-// Show only selected section
+// Show only the selected section
 function showSelectedPage(id) {
-  showHomePage();
-
-  homeSections.forEach(function(section) {
-    section.style.display = "none";
+  pageSections.forEach(function(section) {
+    section.style.display =
+      section.id === id ? "" : "none";
   });
-
-  const section = document.getElementById(id);
-
-  if (section) {
-    section.style.display = "";
-  }
 }
 
 // Check selected page
@@ -2025,8 +2019,7 @@ function updatePageFromHash() {
 
 window.addEventListener("hashchange", updatePageFromHash);
 
-updatePageFromHash();
- 
+updatePageFromHash(); 
 </script>
 </body>
 </html>
