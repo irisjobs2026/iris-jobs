@@ -982,6 +982,7 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}label{f
 <section id="apply" class="wrap"><h2 class="section-title">Job Application / नौकरी के लिए आवेदन</h2>
 <div class="notice">Only share information needed for recruitment. Do not upload Aadhaar, bank details, passwords or other sensitive documents at this stage. आवेदन के लिए केवल जरूरी जानकारी दें।</div><br>
 <form id="application">
+<input type="hidden" name="jobId" id="selectedJobId">
 <label>Full name / पूरा नाम *<input name="fullName" required maxlength="100"></label>
 <label>Mobile / मोबाइल *<input name="mobile" required inputmode="tel" pattern="[0-9+ ()-]{10,18}"></label>
 <label>Email / ईमेल<input name="email" type="email"></label>
