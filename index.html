@@ -9,36 +9,40 @@
 :root{--green:#103d35;--gold:#eab308;--pale:#edf5f1;--ink:#132a27}
 *{box-sizing:border-box}body{margin:0;font:16px system-ui,Arial;color:var(--ink);background:#f7faf8}
 header{
-  background:#062f24;
-  padding:5px 4%;
+  background:#003b2d;
+  padding:8px 3%;
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:20px;
-  box-shadow:0 3px 15px rgba(0,0,0,0.12);
+  box-shadow:0 3px 12px rgba(0,0,0,0.2);
   position:sticky;
   top:0;
   z-index:1000;
-  border-bottom:4px solid #eab308;
+  border-bottom:3px solid #eab308;
   min-height:90px;
 }
-  .brand{
+
+.brand{
   display:flex;
   align-items:center;
   gap:10px;
-  color:#eab308;
+  color:#f5d878;
   font-weight:850;
   font-size:20px;
 }
+
 .brand img{
   width:400px;
-  max-width:70vw;
+  max-width:40vw;
   height:auto;
 }
+
 nav{
   display:flex;
   align-items:center;
-  gap:16px;
+  justify-content:flex-end;
+  gap:12px;
   flex-wrap:wrap;
 }
 
@@ -48,17 +52,18 @@ a{
 }
 
 nav a{
-  font-size:14px;
+  font-size:15px;
   font-weight:700;
-  color:#eab308;
-  padding:10px 15px;
-  border:1px solid #eab308;
-  border-radius:6px;
-  background:#062f24;
+  color:#fff8df;
+  padding:10px 16px;
+  border:1px solid transparent;
+  border-radius:25px;
+  background:transparent;
 }
+
 nav a:hover{
   background:#eab308;
-  color:#062f24;
+  color:#003b2d;
 }
   .hero{
   position:relative;
@@ -568,66 +573,87 @@ footer{background:var(--green);color:white;padding:25px 18px;text-align:center}
 
 <div class="hero" data-home-section>
   <div class="wrap hero-content">
+
     <div class="hero-text">
+      <p class="hero-tag">HOSPITALITY • RECRUITMENT • CONSULTANCY</p>
 
-      <p class="hero-tag">
-        HOSPITALITY • RECRUITMENT • CONSULTANCY
-      </p>
-
-      <h1>Find Your Next Opportunity</h1>
+      <h1>One Platform...<br>Endless Opportunities</h1>
 
       <p>
-        Explore hospitality careers, recruitment,
-        business consultancy and property opportunities
-        with IRIS HORECA HUB.
+        IRIS HORECA HUB brings together Candidates,
+        Companies, Consultants and Property Owners —
+        all in one place!
       </p>
 
-      <a href="#apply" class="btn">Apply Now</a>
-
+      <a href="#services" class="btn">Get Started</a>
     </div>
+
   </div>
 </div>
   <section id="about" class="wrap services-section" data-home-section>
     <h2 class="section-title">Explore Our HORECA Services</h2>
   <div class="grid">
 
-    <div class="card">
-      <h3>Job Search & Recruitment</h3>
-      <p class="muted">Explore HORECA job opportunities, apply for suitable vacancies and receive updates about new jobs.</p>
-      <a href="#jobs" class="btn">Explore Jobs</a>
-    </div>
+  <!-- 1. Resume Builder -->
+  <div class="card">
+    <h3>Resume Builder</h3>
+    <p class="muted">Create your professional resume in minutes.</p>
+    <a href="#resumeBuilder" class="btn">Build Resume</a>
+  </div>
 
-    <div class="card">
-      <h3>HORECA Company Registration</h3>
-      <p class="muted">Register your Hotel, Restaurant, Café or any HORECA business for staff requirements and advance MIS reports.</p>
-      <a href="#partner" class="btn">Company Registration</a>
-    </div>
+  <!-- 2. IRIS HORECA HUB Recruitment -->
+  <div class="card">
+    <h3>IRIS HORECA HUB Recruitment</h3>
+    <p class="muted">Connecting Hospitality Talent with the Right Opportunities.</p>
 
-    <div class="card">
-      <h3>Resume Builder</h3>
-      <p class="muted">Create your professional HORECA resume and download it in PDF format.</p>
-      <a href="#resumeBuilder" class="btn">Create Resume</a>
-    </div>
+    <h4>Job Seeker Registration</h4>
+    <p class="muted">Register your profile for career opportunities.</p>
+    <a href="#apply" class="btn">Register Now</a>
 
-    <div class="card">
-      <h3>HORECA Business Consultancy</h3>
-      <p class="muted">Get guidance for new openings, low sales, business improvement, operations and other HORECA challenges.</p>
-      <a href="#projectEnquiry" class="btn">Get Consultancy</a>
-    </div>
+    <h4>Explore Jobs & Apply</h4>
+    <p class="muted">View available jobs and apply directly.</p>
+    <a href="#jobs" class="btn">View Jobs</a>
+  </div>
 
-    <div class="card">
-      <h3>HORECA Sale & Rent</h3>
-      <p class="muted">Explore HORECA properties and running or closed businesses available for sale or rent.</p>
-      <a href="#propertyEnquiry" class="btn">Explore Properties</a>
-    </div>
-    <div class="card">
-      <h3>Consultant Registration</h3>
-      <p class="muted">Register with IRIS HORECA HUB as a Hospitality Consultant and connect with HORECA business opportunities.</p>
-      <a href="#consultantRegistration" class="btn">Register as Consultant</a>
-    </div>
+  <!-- 3. HORECA Company Registration -->
+  <div class="card">
+    <h3>HORECA Company Registration</h3>
+    <p class="muted">Grow your business with our platform.</p>
+
+    <h4>Staff Recruitment</h4>
+    <a href="#partner" class="btn">Register Now</a>
+
+    <h4>MIS Report</h4>
+    <a href="#partner" class="btn">Register Now</a>
+
+    <h4>Business Advice</h4>
+    <a href="#projectEnquiry" class="btn">Register Now</a>
+  </div>
+
+  <!-- 4. Consultant Registration -->
+  <div class="card">
+    <h3>Consultant Registration</h3>
+    <p class="muted">Showcase your experience, expertise and services.</p>
+    <a href="#consultantRegistration" class="btn">Register as Consultant</a>
+  </div>
+
+  <!-- 5. HORECA Sale & Rent -->
+  <div class="card">
+    <h3>HORECA Sale & Rent</h3>
+    <p class="muted">Find or list HORECA properties and running businesses.</p>
+    <a href="#propertyEnquiry" class="btn">Explore Properties</a>
+  </div>
+
+  <!-- 6. HORECA New Business Setup -->
+  <div class="card">
+    <h3>HORECA New Business Setup & Project Consultancy</h3>
+    <p class="muted">Planning to open a Hotel, Restaurant or Café? Get expert guidance.</p>
+    <a href="#projectEnquiry" class="btn">Submit Project Enquiry</a>
+  </div>
+
 </div>
 </section>
-  
+ 
 <!-- COMPANY REGISTRATION -->
 <section id="partner" class="wrap">
   <h2 class="section-title">HORECA Company Registration</h2>
