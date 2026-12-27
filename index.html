@@ -937,12 +937,20 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}label{f
     </p>
 
     <button type="button" class="btn"
-      onclick="showHome('advanceJobForm')">
-      Register Now / अभी पंजीकरण करें
-    </button>
+  onclick="showAdvanceJobForm()">
+  Register Now / अभी पंजीकरण करें
+
+</button>
   </div>
+
+  <!-- ADVANCE JOB FORM CONTAINER -->
+  <div id="advanceJobFormContainer" class="card" hidden>
+  </div>
+  <!-- END ADVANCE JOB FORM CONTAINER -->
+
 </section>
 <!-- END ADVANCE JOB REGISTRATION SECTION -->
+
   
 <section id="jobs" class="wrap"><h2 class="section-title">Explore Departments / विभाग</h2><div class="grid" id="departments"></div></section>
 <section id="propertyEnquiry" class="wrap">
@@ -1475,6 +1483,168 @@ function showPropertyForm(type) {
   propertyForms.hidden = false;
   propertyForms.scrollIntoView({
     behavior: "smooth"
+  });
+}
+
+// SHOW ADVANCE JOB REGISTRATION FORM
+function showAdvanceJobForm() {
+
+  const container = document.getElementById("advanceJobFormContainer");
+
+  if (!container) {
+    alert("Advance Job Form container not found.");
+    return;
+  }
+
+  container.innerHTML = `
+    <h3>Advance Job Registration</h3>
+
+    <p class="muted">
+      Register your job preferences and upload your Resume PDF.
+    </p>
+
+    <form id="advanceJobForm">
+
+      <label>Full Name *
+        <input type="text" name="fullName" required>
+      </label>
+
+      <label>Mobile Number *
+        <input type="tel" name="mobile"
+          inputmode="tel"
+          pattern="[0-9+ ()-]{10,18}"
+          required>
+      </label>
+
+      <label>Email *
+        <input type="email" name="email" required>
+      </label>
+
+      <label>Preferred Department *
+        <select name="preferredDepartment" required>
+          <option value="">Select Department</option>
+          <option>Front Office</option>
+          <option>Housekeeping</option>
+          <option>F&B Service</option>
+          <option>F&B Production</option>
+          <option>Security</option>
+          <option>Engineering</option>
+          <option>Accounts</option>
+          <option>HR</option>
+        </select>
+      </label>
+
+      <label>Preferred Position *
+        <input type="text" name="preferredPosition" required>
+      </label>
+
+      <label>Preferred City *
+        <input type="text" name="preferredCity" required>
+      </label>
+
+      <label>Upload Resume PDF *
+        <input type="file" id="advanceResumeInput"
+          accept=".pdf,application/pdf" required>
+      </label>
+
+      <label>
+        <input type="checkbox" name="consent" required>
+        I agree to share my details with IRIS HORECA HUB
+        for suitable job opportunities.
+      </label>
+
+      <button type="submit" class="btn">
+        Submit Registration
+      </button>
+
+      <button type="button" class="btn"
+        id="advanceJobBack">
+        Back
+      </button>
+
+    </form>
+
+    <p id="advanceJobResult" class="muted" role="status"></p>
+  `;
+
+  container.hidden = false;
+  container.scrollIntoView({ behavior: "smooth" });
+
+  const form = document.getElementById("advanceJobForm");
+  const result = document.getElementById("advanceJobResult");
+  const backButton = document.getElementById("advanceJobBack");
+
+  backButton.addEventListener("click", function() {
+    container.hidden = true;
+    document.getElementById("advanceJobRegistration")
+      .scrollIntoView({ behavior: "smooth" });
+  });
+
+  form.addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const button = form.querySelector('button[type="submit"]');
+    const resumeFile = document.getElementById("advanceResumeInput").files[0];
+
+    if (!resumeFile ||
+        !resumeFile.name.toLowerCase().endsWith(".pdf")) {
+      result.textContent = "Please upload a valid PDF resume.";
+      return;
+    }
+
+    if (resumeFile.type && resumeFile.type !== "application/pdf") {
+      result.textContent = "Please upload a PDF file only.";
+      return;
+    }
+
+    const data = Object.fromEntries(
+      new FormData(form).entries()
+    );
+
+    const fileToBase64 = function(file) {
+      return new Promise(function(resolve, reject) {
+        const reader = new FileReader();
+
+        reader.onload = function() {
+          resolve(reader.result.split(",")[1]);
+        };
+
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    };
+
+    button.disabled = true;
+    result.textContent = "Submitting registration...";
+
+    try {
+      data.resumeBase64 = await fileToBase64(resumeFile);
+      data.resumeFileName = resumeFile.name;
+      data.resumeMimeType = resumeFile.type || "application/pdf";
+
+      data.type = "advanceJob";
+      delete data.consent;
+
+      await fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(data)
+      });
+
+      result.textContent =
+        "Registration request sent. Please verify it in the Advance Job Requests sheet.";
+
+      form.reset();
+
+    } catch (error) {
+      result.textContent =
+        "Registration could not be sent. Please try again.";
+    } finally {
+      button.disabled = false;
+    }
   });
 }
 
