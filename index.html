@@ -1320,10 +1320,26 @@ accept="application/pdf,.pdf" required>
 <!-- END FOOTER -->
 
 <script>
-const departments=["Front Office","Housekeeping","F&B Service","F&B Production","Security","Engineering","Accounts","HR"];
-console.log("Department dropdown:", document.getElementById('departmentSelect'));
-document.getElementById('departments').innerHTML=departments.map(d=>`<div class="card dept">✦ ${d}</div>`).join('');
-document.getElementById('departmentSelect').innerHTML='<option value="">Select department</option>'+departments.map(d=>`<option>${d}</option>`).join('');
+const departments = [
+  "Front Office",
+  "Housekeeping",
+  "F&B Service",
+  "F&B Production",
+  "Security",
+  "Engineering",
+  "Accounts",
+  "HR"
+];
+
+const departmentSelect = document.getElementById("departmentSelect");
+
+console.log("Department dropdown:", departmentSelect);
+
+if (departmentSelect) {
+  departmentSelect.innerHTML =
+    '<option value="">Select department</option>' +
+    departments.map(d => `<option value="${d}">${d}</option>`).join('');
+}
 
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxOUMOFf-nQMwH1vjKzvhHZWL-kz7SAkv0ehhDFBlHnOVykVpRP_kQDo4t6dlj6e7lu/exec';
 
