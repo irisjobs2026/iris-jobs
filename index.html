@@ -2384,25 +2384,38 @@ function loadPublishedJobs() {
       return;
     }
 
-    response.jobs.forEach(function(job) {
-      const card = document.createElement("div");
-      card.className = "card";
+response.jobs.forEach(function(job) {
+  const card = document.createElement("div");
+  card.className = "card";
 
-      const title = document.createElement("h3");
-      title.textContent = job.jobTitle || "HORECA Job";
-      card.appendChild(title);
+  const title = document.createElement("h3");
+  title.textContent = job.jobTitle || "HORECA Job";
+  card.appendChild(title);
 
-      ["department", "location", "salary", "experience", "jobDescription"].forEach(function(field) {
-        const p = document.createElement("p");
-        p.textContent = field === "jobDescription"
-          ? (job[field] || "")
-          : field.charAt(0).toUpperCase() + field.slice(1) + ": " + (job[field] || "Not specified");
-        card.appendChild(p);
-      });
+  ["department", "location", "salary", "experience", "jobDescription"].forEach(function(field) {
+    const p = document.createElement("p");
+    p.textContent = field === "jobDescription"
+      ? (job[field] || "")
+      : field.charAt(0).toUpperCase() + field.slice(1) + ": " + (job[field] || "Not specified");
+    card.appendChild(p);
+  });
 
-      list.appendChild(card);
-    });
-  };
+  // APPLY NOW BUTTON
+  const applyButton = document.createElement("button");
+  applyButton.type = "button";
+  applyButton.className = "btn";
+  applyButton.textContent = "Apply Now";
+
+  applyButton.addEventListener("click", function() {
+    document.getElementById("selectedJobId").value = job.jobId;
+    window.location.hash = "apply";
+  });
+
+    card.appendChild(applyButton);
+  list.appendChild(card);
+});
+
+  }; // CLOSE irisJobsCallback
 
   const script = document.createElement("script");
   script.src = APPS_SCRIPT_URL + "?action=getPublishedJobs&callback=irisJobsCallback";
