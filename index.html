@@ -162,7 +162,57 @@ section{padding:30px 18px}.section-title{color:var(--green);margin:0 0 18px}.gri
 .dept{font-weight:750}.muted{color:#5d716c;font-size:14px}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}label{font-size:14px;font-weight:700}input,select,textarea{display:block;width:100%;margin-top:6px;padding:11px;border:1px solid #c8d8d0;border-radius:9px;background:white;font:inherit}textarea{min-height:90px}.full{grid-column:1/-1}
 .notice{background:#fff8dc;border:1px solid #f2d778;border-radius:10px;padding:12px;font-size:13px}
-footer{background:var(--green);color:white;padding:25px 18px;text-align:center}
+/* IRIS HORECA HUB FOOTER DESIGN */
+.main-footer{
+  background:#003b2d;
+  color:#fff8df;
+  padding:40px 20px 25px;
+  text-align:center;
+  border-top:4px solid #eab308;
+}
+
+.main-footer h2{
+  color:#f5d878;
+  font-size:28px;
+  margin:0 0 8px;
+  font-weight:850;
+}
+
+.main-footer p{
+  margin:10px 0;
+  line-height:1.7;
+}
+
+.main-footer .footer-contact{
+  margin:22px 0;
+}
+
+.main-footer .footer-notice{
+  color:#f5d878;
+  font-size:13px;
+  margin:20px 0;
+}
+
+.main-footer .footer-links{
+  margin:22px 0;
+}
+
+.main-footer .footer-links a{
+  color:#fff8df;
+  text-decoration:none;
+  margin:0 8px;
+  font-weight:600;
+}
+
+.main-footer .footer-links a:hover{
+  color:#eab308;
+}
+
+.main-footer small{
+  display:block;
+  margin-top:20px;
+  color:#e8e8e8;
+}
 @media(max-width:650px){header{align-items:flex-start;flex-direction:column}form{grid-template-columns:1fr}.full{grid-column:auto}.hero{padding:48px 20px}}
 /* =====================================
     HORECA HUB - THREE RESUME DESIGNS
@@ -1090,7 +1140,32 @@ accept="application/pdf,.pdf" required>
 </section>
 <!-- END RESUME BUILDER -->
 </main>
-<footer><strong>IRIS HORECA HUB</strong><br>Ahmedabad, Gujarat<br>+91-8401711003 · irishorecahub@gmail.com<br><small>Recruitment enquiries only. Never pay money to apply for a job.</small></footer>
+
+<!-- IRIS HORECA HUB FOOTER -->
+<footer class="main-footer">
+  <h2>IRIS HORECA HUB</h2>
+  <p>ONE PLACE ALL SOLUTION</p>
+
+  <div class="footer-contact">
+    <p>☎ +91-8401711003</p>
+    <p>✉ irishorecahub@gmail.com</p>
+    <p>📍 Ahmedabad, Gujarat</p>
+  </div>
+
+  <p class="footer-notice">
+    Recruitment enquiries only. Never pay money to apply for a job.
+  </p>
+
+  <div class="footer-links">
+    <a href="#privacy">Privacy Policy</a> |
+    <a href="#terms">Terms & Conditions</a> |
+    <a href="#contact">Contact</a>
+  </div>
+
+  <small>© 2026 IRIS HORECA HUB. All Rights Reserved.</small>
+</footer>
+<!-- END FOOTER -->
+
 <script>
 const departments=["Front Office","Housekeeping","F&B Service","F&B Production","Security","Engineering","Accounts","HR"];
 console.log("Department dropdown:", document.getElementById('departmentSelect'));
