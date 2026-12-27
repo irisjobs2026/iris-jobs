@@ -915,15 +915,6 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}label{f
   </div>
 </section>
 
-<!-- PUBLISHED JOBS SECTION -->
-<section id="publishedJobs" class="wrap">
-  <h2 class="section-title">Explore HORECA Jobs / उपलब्ध नौकरियाँ</h2>
-  <div class="grid" id="publishedJobsList">
-    <p class="muted">Loading available jobs...</p>
-  </div>
-</section>
-<!-- END PUBLISHED JOBS SECTION --> 
-
 <!-- ADVANCE JOB REGISTRATION SECTION -->
 <section id="advanceJobRegistration" class="wrap">
   <h2 class="section-title">Advance Job Registration / भविष्य की नौकरी के लिए पंजीकरण</h2>
@@ -951,8 +942,33 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}label{f
 </section>
 <!-- END ADVANCE JOB REGISTRATION SECTION -->
 
-  
-<section id="jobs" class="wrap"><h2 class="section-title">Explore Departments / विभाग</h2><div class="grid" id="departments"></div></section>
+<section id="jobs" class="wrap">
+
+  <h2 class="section-title">Explore Jobs / नौकरियाँ खोजें</h2>
+
+  <p class="muted">
+    Find HORECA jobs by selecting your preferred department.
+  </p>
+
+  <label for="jobDepartmentFilter">Select Department</label>
+  <select id="jobDepartmentFilter">
+    <option value="">All Departments</option>
+    <option value="Front Office">Front Office</option>
+    <option value="Housekeeping">Housekeeping</option>
+    <option value="F&B Service">F&B Service</option>
+    <option value="F&B Production">F&B Production</option>
+    <option value="Security">Security</option>
+    <option value="Engineering">Engineering</option>
+    <option value="Accounts">Accounts</option>
+    <option value="HR">HR</option>
+  </select>
+
+  <div class="grid" id="filteredJobsList">
+    <p class="muted">Select a department to explore jobs.</p>
+  </div>
+
+</section>
+
 <section id="propertyEnquiry" class="wrap">
   <h2 class="section-title">HORECA Sale & Rent</h2>
 
