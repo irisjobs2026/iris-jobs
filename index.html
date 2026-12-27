@@ -42,7 +42,7 @@ nav{
   display:flex;
   align-items:center;
   justify-content:flex-end;
-  gap:12px;
+  gap:10px;
   flex-wrap:wrap;
 }
 
@@ -55,15 +55,17 @@ nav a{
   font-size:15px;
   font-weight:700;
   color:#fff8df;
-  padding:10px 16px;
-  border:1px solid transparent;
-  border-radius:25px;
-  background:transparent;
+  padding:11px 17px;
+  border:1px solid #eab308;
+  border-radius:6px;
+  background:#003b2d;
+  transition:0.3s ease;
 }
 
 nav a:hover{
   background:#eab308;
   color:#003b2d;
+  border-color:#eab308;
 }
   .hero{
   position:relative;
@@ -617,8 +619,22 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}label{f
 </style>
 </head>
 <body>
-<header><a class="brand" href="#"><img src="./iris-logo-header-green.png?v=3" alt="IRIS HORECA HUB" style="width:400px;max-width:70vw;height:auto;"></a>
-<nav><a href="#jobs">Jobs</a><a href="#apply">Apply / आवेदन</a><a href="#about">About</a></nav></header>
+<header>
+  <a class="brand" href="#">
+    <img src="./iris-logo-header-green.png?v=3"
+         alt="IRIS HORECA HUB"
+         style="width:400px;max-width:70vw;height:auto;">
+  </a>
+
+  <nav>
+    <a href="#">Home</a>
+    <a href="#jobs">Jobs</a>
+    <a href="#apply">Apply</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a href="#login">Login</a>
+  </nav>
+</header>
 <main>
 
 <div class="hero" data-home-section>
