@@ -986,8 +986,42 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}label{f
 <label>Full name / पूरा नाम *<input name="fullName" required maxlength="100"></label>
 <label>Mobile / मोबाइल *<input name="mobile" required inputmode="tel" pattern="[0-9+ ()-]{10,18}"></label>
 <label>Email / ईमेल<input name="email" type="email"></label>
-<label>City / शहर<input name="city" value="Ahmedabad"></label>
-<label>Department / विभाग *<select name="department" required id="departmentSelect"></select></label>
+<label>City / शहर *
+  <input type="text" name="city" placeholder="Enter your city" required>
+</label>
+
+<label>Currently Working? / वर्तमान में कार्यरत हैं?
+  <select name="currentlyWorking" required>
+    <option value="">Select</option>
+    <option value="Yes">Yes</option>
+    <option value="No">No</option>
+  </select>
+</label>
+
+<label>Total Experience / कुल अनुभव
+  <input type="text" name="totalExperience" required placeholder="Example: 2 Years">
+</label>
+
+<label>Expected Salary / अपेक्षित वेतन
+  <input type="text" name="expectedSalary" required placeholder="Monthly Salary">
+</label>
+
+<label>Notice Period / नोटिस पीरियड
+  <input type="text" name="noticePeriod" required placeholder="Immediate / 15 Days / 30 Days">
+</label>
+
+<label>Salary Acceptable? / वेतन स्वीकार्य है?
+  <select name="salaryAcceptable" required>
+    <option value="">Select</option>
+    <option value="Yes">Yes</option>
+    <option value="No">No</option>
+    <option value="Negotiable">Negotiable</option>
+  </select>
+</label>
+
+<label>Department / विभाग *
+  <select name="department" required id="departmentSelect"></select>
+</label>
 <label>Position applied for / पद *<input name="position" required maxlength="100"></label>
 <label>Experience Type / अनुभव
 <select name="experienceType" id="experienceType">
