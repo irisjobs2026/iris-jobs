@@ -67,6 +67,45 @@ nav a:hover{
   color:#003b2d;
   border-color:#eab308;
 }
+/* JOBS DROPDOWN MENU */
+
+.dropdown{
+  position:relative;
+  display:inline-block;
+}
+
+.dropdown-content{
+  display:none;
+  position:absolute;
+  top:100%;
+  left:0;
+  min-width:210px;
+  background:#003b2d;
+  border:1px solid #eab308;
+  border-radius:8px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.2);
+  z-index:2000;
+  padding:6px;
+}
+
+.dropdown-content a{
+  display:block;
+  color:#fff8df;
+  padding:12px 14px;
+  border-radius:5px;
+  font-size:14px;
+  text-decoration:none;
+}
+
+.dropdown-content a:hover{
+  background:#eab308;
+  color:#003b2d;
+}
+
+.dropdown:hover .dropdown-content,
+.dropdown:focus-within .dropdown-content{
+  display:block;
+}
   .hero{
   position:relative;
   background:
@@ -627,8 +666,16 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}label{f
   </a>
 
   <nav>
-    <a href="#">Home</a>
-    <a href="#jobs">Jobs</a>
+        <a href="#">Home</a>
+
+    <div class="dropdown">
+      <a href="#" class="dropbtn">Jobs ▾</a>
+      <div class="dropdown-content">
+        <a href="#publishedJobs">Explore Jobs</a>
+        <a href="#jobs">Explore Departments</a>
+      </div>
+    </div>
+
     <a href="#apply">Apply</a>
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
