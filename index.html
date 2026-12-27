@@ -2608,65 +2608,95 @@ if (data.experience === "Experienced") {
   });
 }
 
-// LOAD PUBLISHED JOBS FROM GOOGLE SHEET
+// LOAD AND FILTER PUBLISHED JOBS
+let irisPublishedJobs = [];
+
 function loadPublishedJobs() {
-  const list = document.getElementById("publishedJobsList");
+  const list = document.getElementById("filteredJobsList");
+  const filter = document.getElementById("jobDepartmentFilter");
+
   if (!list) return;
 
   window.irisJobsCallback = function(response) {
-    list.innerHTML = "";
 
     if (!response || !response.success || !Array.isArray(response.jobs)) {
       list.textContent = "Unable to load jobs right now.";
       return;
     }
 
-    if (response.jobs.length === 0) {
-      list.textContent = "No published jobs available right now.";
-      return;
-    }
+    irisPublishedJobs = response.jobs;
+    renderPublishedJobs();
 
-response.jobs.forEach(function(job) {
-  const card = document.createElement("div");
-  card.className = "card";
-
-  const title = document.createElement("h3");
-  title.textContent = job.jobTitle || "HORECA Job";
-  card.appendChild(title);
-
-  ["department", "location", "salary", "experience", "jobDescription"].forEach(function(field) {
-    const p = document.createElement("p");
-    p.textContent = field === "jobDescription"
-      ? (job[field] || "")
-      : field.charAt(0).toUpperCase() + field.slice(1) + ": " + (job[field] || "Not specified");
-    card.appendChild(p);
-  });
-
-  // APPLY NOW BUTTON
-  const applyButton = document.createElement("button");
-  applyButton.type = "button";
-  applyButton.className = "btn";
-  applyButton.textContent = "Apply Now";
-
-  applyButton.addEventListener("click", function() {
-    document.getElementById("selectedJobId").value = job.jobId;
-    window.location.hash = "apply";
-  });
-
-    card.appendChild(applyButton);
-  list.appendChild(card);
-});
-
-  }; // CLOSE irisJobsCallback
+  };
 
   const script = document.createElement("script");
-  script.src = APPS_SCRIPT_URL + "?action=getPublishedJobs&callback=irisJobsCallback";
+  script.src = APPS_SCRIPT_URL +
+    "?action=getPublishedJobs&callback=irisJobsCallback";
 
   script.onerror = function() {
     list.textContent = "Unable to load jobs. Please refresh.";
   };
 
   document.body.appendChild(script);
+
+  if (filter) {
+    filter.addEventListener("change", renderPublishedJobs);
+  }
+}
+
+// DISPLAY FILTERED JOBS
+function renderPublishedJobs() {
+  const list = document.getElementById("filteredJobsList");
+  const filter = document.getElementById("jobDepartmentFilter");
+
+  if (!list) return;
+
+  list.innerHTML = "";
+
+  const selectedDepartment = filter ? filter.value : "";
+
+  const filteredJobs = irisPublishedJobs.filter(function(job) {
+    return !selectedDepartment ||
+      (job.department || "").trim() === selectedDepartment;
+  });
+
+  if (filteredJobs.length === 0) {
+    list.textContent = "No jobs available for this department right now.";
+    return;
+  }
+
+  filteredJobs.forEach(function(job) {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const title = document.createElement("h3");
+    title.textContent = job.jobTitle || "HORECA Job";
+    card.appendChild(title);
+
+    ["department", "location", "salary", "experience", "jobDescription"].forEach(function(field) {
+      const p = document.createElement("p");
+
+      p.textContent = field === "jobDescription"
+        ? (job[field] || "")
+        : field.charAt(0).toUpperCase() + field.slice(1) +
+          ": " + (job[field] || "Not specified");
+
+      card.appendChild(p);
+    });
+
+    const applyButton = document.createElement("button");
+    applyButton.type = "button";
+    applyButton.className = "btn";
+    applyButton.textContent = "Apply Now";
+
+    applyButton.addEventListener("click", function() {
+      document.getElementById("selectedJobId").value = job.jobId;
+      window.location.hash = "apply";
+    });
+
+    card.appendChild(applyButton);
+    list.appendChild(card);
+  });
 }
 
 loadPublishedJobs();
@@ -2684,7 +2714,6 @@ loadPublishedJobs();
 }
 // Homepage navigation
 const homeTargets = [
-  "publishedJobs",
   "jobs",
   "apply",
   "partner",
