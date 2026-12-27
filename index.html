@@ -2364,7 +2364,58 @@ if (data.experience === "Experienced") {
     reader.readAsDataURL(photoFile);
   });
 }
-if ('serviceWorker' in navigator) {
+
+// LOAD PUBLISHED JOBS FROM GOOGLE SHEET
+function loadPublishedJobs() {
+  const list = document.getElementById("publishedJobsList");
+  if (!list) return;
+
+  window.irisJobsCallback = function(response) {
+    list.innerHTML = "";
+
+    if (!response || !response.success || !Array.isArray(response.jobs)) {
+      list.textContent = "Unable to load jobs right now.";
+      return;
+    }
+
+    if (response.jobs.length === 0) {
+      list.textContent = "No published jobs available right now.";
+      return;
+    }
+
+    response.jobs.forEach(function(job) {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const title = document.createElement("h3");
+      title.textContent = job.jobTitle || "HORECA Job";
+      card.appendChild(title);
+
+      ["department", "location", "salary", "experience", "jobDescription"].forEach(function(field) {
+        const p = document.createElement("p");
+        p.textContent = field === "jobDescription"
+          ? (job[field] || "")
+          : field.charAt(0).toUpperCase() + field.slice(1) + ": " + (job[field] || "Not specified");
+        card.appendChild(p);
+      });
+
+      list.appendChild(card);
+    });
+  };
+
+  const script = document.createElement("script");
+  script.src = APPS_SCRIPT_URL + "?action=getPublishedJobs&callback=irisJobsCallback";
+
+  script.onerror = function() {
+    list.textContent = "Unable to load jobs. Please refresh.";
+  };
+
+  document.body.appendChild(script);
+}
+
+loadPublishedJobs();
+
+ if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js')
       .then(registration => {
@@ -2377,13 +2428,13 @@ if ('serviceWorker' in navigator) {
 }
 // Homepage navigation
 const homeTargets = [
+  "publishedJobs",
   "jobs",
   "partner",
   "resumeBuilder",
   "projectEnquiry",
   "propertyEnquiry"
 ];
-
 const pageSections = document.querySelectorAll(
   "main > .hero, main > section"
 );
