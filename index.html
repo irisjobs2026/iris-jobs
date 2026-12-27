@@ -757,6 +757,83 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}label{f
     padding: 18px;
   }
 }
+
+/* EXPLORE JOBS - PROFESSIONAL DESIGN */
+
+#jobs.wrap {
+  width: calc(100% - 32px);
+  max-width: 794px;
+  margin: 30px auto;
+  padding: 28px 18px;
+  background: #f3f6f5;
+  border-radius: 18px;
+  box-sizing: border-box;
+}
+
+#jobs .section-title {
+  color: #103d35;
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+#jobs > .muted {
+  max-width: 650px;
+  margin: 0 auto 22px;
+  text-align: center;
+}
+
+#jobs label {
+  display: block;
+  max-width: 650px;
+  margin: 0 auto;
+  color: #263b35;
+  font-weight: 600;
+}
+
+#jobDepartmentFilter {
+  display: block;
+  width: 100%;
+  max-width: 650px;
+  min-height: 44px;
+  margin: 8px auto 24px;
+  padding: 10px 12px;
+  border: 1px solid #cbd5d1;
+  border-radius: 7px;
+  background: #ffffff;
+  box-sizing: border-box;
+  font: inherit;
+}
+
+#filteredJobsList {
+  width: 100%;
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #dce5e1;
+  border-top: 4px solid #eab308;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(16, 61, 53, 0.07);
+  box-sizing: border-box;
+}
+
+#filteredJobsList .card {
+  width: 100%;
+  box-sizing: border-box;
+  border-top: 3px solid #eab308;
+  border-radius: 10px;
+}
+
+@media (max-width: 600px) {
+  #jobs.wrap {
+    width: calc(100% - 20px);
+    padding: 20px 10px;
+  }
+
+  #filteredJobsList {
+    padding: 14px;
+  }
+}
   
 </style>
 </head>
