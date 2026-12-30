@@ -717,9 +717,16 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}label{f
 }
 
 #advanceJobForm input[type="file"] {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: 100% !important;
+  min-height: 44px;
   padding: 9px;
+  margin-top: 7px;
+  background: #ffffff;
+  box-sizing: border-box;
 }
-
 #advanceJobForm label:has(input[type="checkbox"]) {
   display: flex;
   align-items: flex-start;
