@@ -1906,7 +1906,8 @@ function showAdvanceJobForm() {
     <h3>Advance Job Registration</h3>
 
     <p class="muted">
-      Register your job preferences and upload your Resume PDF.
+      Register your job preferences, upload your profile photo
+      and Resume PDF.
     </p>
 
     <form id="advanceJobForm">
@@ -1946,6 +1947,11 @@ function showAdvanceJobForm() {
 
       <label>Preferred City *
         <input type="text" name="preferredCity" required>
+      </label>
+
+      <label>Profile Photo (Optional: JPG, PNG or WEBP; max 2 MB)
+        <input type="file" id="advancePhotoInput"
+          accept="image/jpeg,image/png,image/webp">
       </label>
 
       <label>Upload Resume PDF *
@@ -1991,16 +1997,31 @@ function showAdvanceJobForm() {
 
     const button = form.querySelector('button[type="submit"]');
     const resumeFile = document.getElementById("advanceResumeInput").files[0];
+    const photoFile = document.getElementById("advancePhotoInput").files[0];
 
     if (!resumeFile ||
-        !resumeFile.name.toLowerCase().endsWith(".pdf")) {
+        !resumeFile.name.toLowerCase().endsWith(".pdf") ||
+        (resumeFile.type && resumeFile.type !== "application/pdf")) {
       result.textContent = "Please upload a valid PDF resume.";
       return;
     }
 
-    if (resumeFile.type && resumeFile.type !== "application/pdf") {
-      result.textContent = "Please upload a PDF file only.";
-      return;
+    if (photoFile) {
+      const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+      ];
+
+      if (!allowedTypes.includes(photoFile.type)) {
+        result.textContent = "Please upload JPG, PNG or WEBP photo.";
+        return;
+      }
+
+      if (photoFile.size > 2 * 1024 * 1024) {
+        result.textContent = "Profile photo must be 2 MB or less.";
+        return;
+      }
     }
 
     const data = Object.fromEntries(
@@ -2026,7 +2047,13 @@ function showAdvanceJobForm() {
     try {
       data.resumeBase64 = await fileToBase64(resumeFile);
       data.resumeFileName = resumeFile.name;
-      data.resumeMimeType = resumeFile.type || "application/pdf";
+      data.resumeMimeType = "application/pdf";
+
+      if (photoFile) {
+        data.photoBase64 = await fileToBase64(photoFile);
+        data.photoFileName = photoFile.name;
+        data.photoMimeType = photoFile.type;
+      }
 
       data.type = "advanceJob";
       delete data.consent;
